@@ -275,7 +275,8 @@ html:not(.js) .burger { display: none; }
 /* ==========================================================================
    FAQ (Akkordeon mit nativem <details>, funktioniert ohne JavaScript)
    ========================================================================== */
-.faq { --faq-hl: #0074a7; /* Blau aus der Topbar, Kontrast 5,3:1 auf Weiß */ padding: clamp(64px, 8vw, 110px) 0; background: var(--white); }
+.faq { --faq-hl: #0074a7; /* Blau aus der Topbar, Kontrast 5,3:1 auf Weiß */ margin: 175px 0; }
+.faq .eyebrow { color: var(--faq-hl); }
 .eyebrow {
   text-align: center; font-size: 14px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
   color: #237a7a; /* Türkis abgedunkelt, damit die kleine Schrift lesbar bleibt (5,3:1) */
@@ -324,6 +325,7 @@ html:not(.js) .burger { display: none; }
 .faq-answer a:hover { color: var(--faq-hl); }
 
 @media (max-width: 760px) {
+  .faq { margin: 96px 0; }
   .faq-item summary { padding: 20px 18px 20px 22px; gap: 16px; }
   .faq-answer { margin: 0 18px 0 22px; padding: 18px 0 22px; }
   .faq-icon { width: 34px; height: 34px; }
