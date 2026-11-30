@@ -382,6 +382,9 @@ html:not(.js) .burger { display: none; }
 .contact .eyebrow { text-align: left; color: var(--hl); }
 .contact h2 { font-family: var(--font-head); font-weight: 600; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.15; color: var(--dark); margin-top: 14px; }
 .contact-line { display: block; width: 76px; height: 3px; background: var(--hl); margin-top: 40px; }
+.contact-text { margin-top: 32px; max-width: 520px; }
+.contact-text p + p { margin-top: 16px; }
+.contact-text a { color: var(--hl); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .contact-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
 .c-card {
   display: flex; flex-direction: column; align-items: center; text-align: center;
