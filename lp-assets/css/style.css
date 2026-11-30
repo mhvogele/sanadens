@@ -403,3 +403,26 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
   .c-card p { font-size: 17px; }
   .contact-line { margin-top: 28px; }
 }
+
+/* ==========================================================================
+   Leistungen (kompakte Übersicht mit Bild)
+   ========================================================================== */
+.services { --hl: #0074a7; margin: 175px 0; }
+.services-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 80px; align-items: center; }
+.services .eyebrow { text-align: left; color: var(--hl); }
+.services h2 { font-family: var(--font-head); font-weight: 600; font-size: clamp(32px, 3.8vw, 52px); line-height: 1.15; color: var(--dark); margin-top: 14px; }
+.services-intro { margin-top: 20px; max-width: 640px; }
+.services-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; margin: 32px 0 40px; }
+.services-list li { display: flex; align-items: center; gap: 12px; font-weight: 500; line-height: 1.35; }
+.services-list .icon { width: 22px; height: 22px; color: var(--hl); }
+.services-img { margin: 0; }
+.services-img img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; }
+
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .services-img { max-width: 520px; }
+}
+@media (max-width: 760px) {
+  .services { margin: 96px 0; }
+  .services-list { grid-template-columns: 1fr; gap: 10px; }
+}
