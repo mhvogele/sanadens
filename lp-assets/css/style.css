@@ -321,6 +321,7 @@ html:not(.js) .burger { display: none; }
 .faq-item[open] .faq-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
 
 .faq-answer { border-top: 1px solid #dde6ec; margin: 0 32px 0 38px; padding: 22px 0 30px; }
+.faq-answer p + p { margin-top: 14px; }
 .faq-answer a { text-decoration: underline; text-decoration-color: var(--faq-hl); text-underline-offset: 3px; }
 .faq-answer a:hover { color: var(--faq-hl); }
 
