@@ -21,6 +21,9 @@ from pathlib import Path
 
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from orte_content import CONTENT, focus_section, extra_faq
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC_IMG = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 TEMPLATE = (ROOT / "burgau/index.html").read_text(encoding="utf-8")
@@ -124,6 +127,28 @@ def faq_jsonld(page):
                   lambda m: m.group(1) + block + m.group(2), page, count=1, flags=re.S)
 
 
+def apply_local(p, slug):
+    """Schwerpunkt-Abschnitt, Lage, Verkehrsanbindung und Zusatzfrage pro Ort."""
+    c = CONTENT[slug]
+    sec = focus_section(c)
+    if '<section class="focus"' in p:
+        p = sub1(r'<section class="focus".*?</section>', sec, p)
+    else:
+        p = sub1(r'(?=<section class="reviews")', sec + "\n\n    ", p)
+    fq = extra_faq(c)
+    if 'id="faq-ort"' in p:
+        p = sub1(r'<details class="faq-item" name="faq" id="faq-ort">.*?</details>', fq, p)
+    else:
+        p = sub1(r'(?=<details class="faq-item" name="faq">\s*<summary><h3>Ich habe Angst)', fq + "\n        ", p)
+    p, k = re.subn(r'(Wo befindet sich die Praxis\?</h3>.*?<div class="faq-answer"><p>).*?(</p>)',
+                   lambda m: m.group(1) + c["lage"] + m.group(2), p, count=1, flags=re.S)
+    assert k == 1
+    p, k = re.subn(r'(Wie ist die Verkehrsanbindung\?</h3>.*?<div class="faq-answer"><p>).*?(</p>)',
+                   lambda m: m.group(1) + c["verkehr"] + m.group(2), p, count=1, flags=re.S)
+    assert k == 1
+    return p
+
+
 def make_images(slug, cfg):
     out = ROOT / slug / "img"
     out.mkdir(parents=True, exist_ok=True)
@@ -153,7 +178,7 @@ def make_images(slug, cfg):
 
 def build(slug, cfg):
     n = cfg["name"]
-    p = TEMPLATE
+    p = apply_local(TEMPLATE, slug)
     title = f"Zahnarzt {n} – SanaDens Praxis für Zahnmedizin"
     url = f"https://sanadens.de/{slug}/"
     hero = cfg["hero_slug"]
@@ -222,7 +247,8 @@ def build(slug, cfg):
 
 if __name__ == "__main__":
     # Burgau: nur FAQ-JSON-LD mit dem sichtbaren Text abgleichen
-    (ROOT / "burgau/index.html").write_text(faq_jsonld(TEMPLATE), encoding="utf-8")
+    TEMPLATE = faq_jsonld(apply_local(TEMPLATE, "burgau"))
+    (ROOT / "burgau/index.html").write_text(TEMPLATE, encoding="utf-8")
     for slug, cfg in ORTE.items():
         make_images(slug, cfg)
         build(slug, cfg)

@@ -486,3 +486,22 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
   .reviews { margin: 96px 0; padding: 52px 0; }
   .score-num { font-size: 32px; }
 }
+
+/* ==========================================================================
+   Schwerpunkt pro Ort (zwischen Leistungen und Bewertungen)
+   ========================================================================== */
+.focus { --hl: #0074a7; margin: 175px 0; }
+.focus-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
+.focus .eyebrow { text-align: left; color: var(--hl); }
+.focus h2 { font-family: var(--font-head); font-weight: 600; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.15; color: var(--dark); margin-top: 14px; }
+.focus-line { display: block; width: 76px; height: 3px; background: var(--hl); margin-top: 36px; }
+.focus-text p + p { margin-top: 16px; }
+.focus-text .btn { margin-top: 32px; }
+
+@media (max-width: 1024px) {
+  .focus-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .focus { margin: 96px 0; }
+  .focus-line { margin-top: 24px; }
+}
