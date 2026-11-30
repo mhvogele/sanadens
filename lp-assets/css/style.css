@@ -68,6 +68,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-
 /* Website: weiße Schrift auf Türkis (Kontrast 1,9:1). Hier dunkle Schrift → 6,0:1 (WCAG AA) */
 .btn-teal { background: var(--teal-ui); color: var(--dark); }
 .btn-teal:hover { background: var(--teal-ui-hover); }
+/* Button in der Highlight-Farbe #0074a7, weiße Schrift (5,3:1) */
+.btn-hl { background: #0074a7; color: var(--white); }
+.btn-hl:hover { background: #00628d; }
 .btn .icon { width: 18px; height: 18px; }
 
 /* ==========================================================================
