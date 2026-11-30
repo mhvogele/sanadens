@@ -24,6 +24,54 @@
   <link rel="preload" as="image" imagesrcset="img/zahnarztpraxis-burgau-jettingen-scheppach-empfang-800.webp 800w, img/zahnarztpraxis-burgau-jettingen-scheppach-empfang-1400.webp 1400w, img/zahnarztpraxis-burgau-jettingen-scheppach-empfang-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="../lp-assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json" id="praxis-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "@id": "https://sanadens.de/#praxis",
+  "name": "SanaDens – Praxis für Zahnmedizin",
+  "url": "https://sanadens.de/",
+  "image": "https://sanadens.de/burgau/img/zahnarztpraxis-burgau-jettingen-scheppach-empfang-og.jpg",
+  "telephone": "+49 8225 3093633",
+  "email": "info@sanadens.de",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Hauptstraße 106",
+    "postalCode": "89343",
+    "addressLocality": "Jettingen-Scheppach",
+    "addressRegion": "Bayern",
+    "addressCountry": "DE"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Burgau"
+    },
+    {
+      "@type": "Place",
+      "name": "Unterknöringen"
+    },
+    {
+      "@type": "Place",
+      "name": "Oberknöringen"
+    },
+    {
+      "@type": "Place",
+      "name": "Limbach"
+    },
+    {
+      "@type": "Place",
+      "name": "Großanhausen"
+    },
+    {
+      "@type": "Place",
+      "name": "Kleinanhausen"
+    }
+  ],
+  "isAcceptingNewPatients": true,
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=SanaDens+Hauptstra%C3%9Fe+106+89343+Jettingen-Scheppach"
+}
+  </script>
   <script type="application/ld+json" id="faq-ld">
 {
   "@context": "https://schema.org",
@@ -101,7 +149,7 @@
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
   <!-- ============ TOPBAR (identisch auf allen Landingpages) ============ -->
-  <div class="topbar">
+  <aside class="topbar" aria-label="Schnellkontakt">
     <div class="wrap topbar-inner">
       <a class="tb-phone" href="tel:+4982253093633"><svg class="icon" aria-hidden="true"><use href="../lp-assets/img/sprite.svg#i-phone"/></svg>08225 – 30 93 633</a>
       <div class="tb-info">
@@ -110,7 +158,7 @@
       </div>
       <a class="tb-new" href="https://sanadens.de/termin-vereinbaren/">Für Neupatienten geöffnet</a>
     </div>
-  </div>
+  </aside>
 
   <!-- ============ HEADER (identisch auf allen Landingpages) ============ -->
   <header class="site-header">
@@ -197,7 +245,7 @@
           <a class="btn btn-hl" href="https://sanadens.de/#services">Mehr erfahren <svg class="icon" aria-hidden="true"><use href="../lp-assets/img/sprite.svg#i-arrow"/></svg></a>
         </div>
         <figure class="services-img">
-          <img src="../lp-assets/img/team/alexander-eurich-zahnarztpraxis-sanadens-900.webp" srcset="../lp-assets/img/team/alexander-eurich-zahnarztpraxis-sanadens-560.webp 560w, ../lp-assets/img/team/alexander-eurich-zahnarztpraxis-sanadens-900.webp 900w" sizes="(max-width: 1024px) 90vw, 40vw" width="900" height="1124" loading="lazy" decoding="async" alt="Alexander Eurich von der Zahnarztpraxis SanaDens in Jettingen-Scheppach, Ansprechpartner für Patienten aus Burgau" title="Alexander Eurich – SanaDens Praxis für Zahnmedizin">
+          <img src="../lp-assets/img/team/alexander-eurich-zahnarztpraxis-sanadens-900.webp" srcset="../lp-assets/img/team/alexander-eurich-zahnarztpraxis-sanadens-400.webp 400w, ../lp-assets/img/team/alexander-eurich-zahnarztpraxis-sanadens-560.webp 560w, ../lp-assets/img/team/alexander-eurich-zahnarztpraxis-sanadens-900.webp 900w" sizes="(max-width: 760px) calc(100vw - 124px), (max-width: 1024px) 436px, 32vw" width="900" height="1124" loading="lazy" decoding="async" alt="Alexander Eurich von der Zahnarztpraxis SanaDens in Jettingen-Scheppach, Ansprechpartner für Patienten aus Burgau" title="Alexander Eurich – SanaDens Praxis für Zahnmedizin">
         </figure>
       </div>
     </section>

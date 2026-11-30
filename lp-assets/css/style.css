@@ -17,9 +17,7 @@
   --teal: #6ec6d8;        /* Logo */
   --teal-ui: #66cccc;     /* Buttons der Website */
   --teal-ui-hover: #8adada;
-  --blue: #0095da;        /* Öffnungszeiten-Box der Website */
   --dark: #3a3a3a;        /* Header, Footer, Schriftzug */
-  --dark-2: #2f2f2f;
   --light: #f2f6fa;       /* heller Sektionshintergrund */
   --white: #fff;
   --text: #3a3a3a;
@@ -155,7 +153,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-
 .f-contact { min-width: 330px; padding-right: 50px; }
 .f-contact address { font-style: normal; }
 .f-contact li + li { margin-top: 4px; }
-.f-contact a, .f-contact span.f-item { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; transition: color .2s; }
+.f-contact a { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; transition: color .2s; }
 .f-contact a:hover { color: var(--teal); }
 .f-contact .icon { width: 15px; height: 15px; }
 
@@ -229,13 +227,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-
 @media (max-width: 760px) {
   :root { --header-h: 72px; }
   .topbar-inner { min-height: 58px; padding: 0; }
-  .tb-phone { font-size: 17px; gap: 8px; }
+  .tb-phone { font-size: 19px; gap: 8px; } /* ab 19 px fett gilt 3:1 als ausreichender Kontrast (große Schrift) */
   .tb-phone .icon { width: 17px; height: 17px; }
   .tb-new { flex: 0 0 46%; font-size: 13px; }
   .logo svg { width: 160px; }
   .f-top { grid-template-columns: 1fr; gap: 44px; padding-top: 64px; }
   .f-contact { min-width: 0; }
-  .f-contact a, .f-contact span.f-item { align-items: flex-start; }
+  .f-contact a { align-items: flex-start; }
   .f-contact .icon { margin-top: 5px; }
   .f-bottom { grid-template-columns: 1fr; justify-items: start; gap: 18px; padding-bottom: 40px; }
   .f-copy { justify-self: start; text-align: left; }
