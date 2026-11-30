@@ -443,11 +443,11 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
 /* ==========================================================================
    Google-Bewertungen (Daten von /lp-api/google-reviews.php)
    ========================================================================== */
-/* Vollflächiges Praxisfoto im Hintergrund, darüber 50 % Schwarz */
+/* Vollflächiges Praxisfoto (Wartezimmer) im Hintergrund, darüber 70 % Schwarz */
 .reviews { --hl: #0074a7; position: relative; isolation: isolate; overflow: hidden; margin: 175px 0; padding: clamp(64px, 6vw, 90px) 0; color: var(--white); }
 .reviews > .wrap { max-width: calc(1100px + 2 * var(--gutter)); }
 .reviews-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.reviews::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0, 0, 0, .65); }
+.reviews::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0, 0, 0, .7); }
 .reviews-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; }
 .reviews .eyebrow { text-align: left; color: var(--white); }
 .reviews h2 { font-family: var(--font-head); font-weight: 600; font-size: clamp(28px, 3vw, 40px); line-height: 1.2; color: var(--white); margin-top: 10px; max-width: 760px; }
