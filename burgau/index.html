@@ -82,7 +82,26 @@
       "@id": "https://sanadens.de/#praxis"
     },
     "image": "https://sanadens.de/lp-assets/img/team/alexander-eurich-zahnarztpraxis-sanadens-900.webp"
-  }
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday"
+      ],
+      "opens": "08:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Friday",
+      "opens": "08:00",
+      "closes": "14:00"
+    }
+  ]
 }
   </script>
   <script type="application/ld+json" id="faq-ld">
@@ -169,7 +188,7 @@
         <a href="mailto:info@sanadens.de"><svg class="icon" aria-hidden="true"><use href="../lp-assets/img/sprite.svg#i-mail"/></svg>info@sanadens.de</a>
         <a href="https://www.google.com/maps/search/?api=1&amp;query=SanaDens+Hauptstra%C3%9Fe+106+89343+Jettingen-Scheppach" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../lp-assets/img/sprite.svg#i-pin"/></svg>Hauptstraße 106 | Jettingen-Scheppach</a>
       </div>
-      <a class="tb-new" href="https://sanadens.de/termin-vereinbaren/">Für Neupatienten geöffnet</a>
+      <a class="tb-new" href="https://termin.teemer.de/calendar/E52763053EAFC8A92F50293CA57422AA" target="_blank" rel="noopener">Für Neupatienten geöffnet</a>
     </div>
   </aside>
 
@@ -186,28 +205,43 @@
 
       <nav class="nav" id="hauptnavigation" aria-label="Hauptnavigation">
         <ul class="menu">
-          <li><a class="menu-link" href="https://sanadens.de/praxis/">Praxis</a></li>
+          <li class="has-sub">
+            <button class="menu-link" aria-expanded="false" aria-controls="sub-praxis">Praxis <svg class="icon" aria-hidden="true"><use href="../lp-assets/img/sprite.svg#i-chevron"/></svg></button>
+            <ul class="submenu" id="sub-praxis">
+              <li><a href="https://sanadens.de/ueber-uns/">Über uns</a></li>
+              <li><a href="https://sanadens.de/ausstattung/">Ausstattung</a></li>
+              <li><a href="https://sanadens.de/barrierefreie-praxis/">Barrierefreie Praxis</a></li>
+              <li><a href="https://sanadens.de/impressionen/">Impressionen</a></li>
+            </ul>
+          </li>
           <li class="has-sub">
             <button class="menu-link" aria-expanded="false" aria-controls="sub-leistungen">Leistungen <svg class="icon" aria-hidden="true"><use href="../lp-assets/img/sprite.svg#i-chevron"/></svg></button>
             <ul class="submenu" id="sub-leistungen">
-              <li><a href="https://sanadens.de/zahnreinigung/">Zahnreinigung</a></li>
-              <li><a href="https://sanadens.de/implantate/">Implantate</a></li>
-              <li><a href="https://sanadens.de/bleaching/">Bleaching / Zahnaufhellung</a></li>
+              <li><a href="https://sanadens.de/l-zahnreinigung/">Zahnreinigung</a></li>
+              <li><a href="https://sanadens.de/implantante/">Implantate</a></li>
+              <li><a href="https://sanadens.de/zahnaufhellung/">Bleaching / Zahnaufhellung</a></li>
               <li><a href="https://sanadens.de/zahnfuellungen/">Zahnfüllungen</a></li>
               <li><a href="https://sanadens.de/zahnersatz/">Zahnersatz</a></li>
-              <li><a href="https://sanadens.de/zahnersatz-in-einer-sitzung/">Zahnersatz in einer Sitzung</a></li>
+              <li><a href="https://sanadens.de/zahnersatz-eine-sitzung/">Zahnersatz in einer Sitzung</a></li>
               <li><a href="https://sanadens.de/kinderzahnheilkunde/">Kinderzahnheilkunde</a></li>
-              <li><a href="https://sanadens.de/parodontitis/">Parodontitis</a></li>
-              <li><a href="https://sanadens.de/wurzelkanalbehandlung/">Wurzelkanalbehandlung</a></li>
-              <li><a href="https://sanadens.de/angstpatienten/">Angstpatienten</a></li>
+              <li><a href="https://sanadens.de/paradontitis/">Parodontitis</a></li>
+              <li><a href="https://sanadens.de/wurzelkanal-behandlung/">Wurzelkanalbehandlung</a></li>
+              <li><a href="https://sanadens.de/behandlung-von-angstpatienten/">Angstpatienten</a></li>
               <li><a href="https://sanadens.de/digitales-roentgen/">Digitales Röntgen</a></li>
-              <li><a href="https://sanadens.de/kiefergelenk-beschwerden/">Kiefergelenk-Beschwerden</a></li>
+              <li><a href="https://sanadens.de/kiefergelenkbeschwerden/">Kiefergelenk-Beschwerden</a></li>
             </ul>
           </li>
-          <li><a class="menu-link" href="https://sanadens.de/service/">Service</a></li>
-          <li><a class="menu-link" href="https://sanadens.de/kontakt/">Kontakt</a></li>
+          <li class="has-sub">
+            <button class="menu-link" aria-expanded="false" aria-controls="sub-service">Service <svg class="icon" aria-hidden="true"><use href="../lp-assets/img/sprite.svg#i-chevron"/></svg></button>
+            <ul class="submenu" id="sub-service">
+              <li><a href="https://sanadens.de/recall-service/">Recall-Service</a></li>
+              <li><a href="https://sanadens.de/finanzierung/">Finanzierung</a></li>
+              <li><a href="https://sanadens.de/zahnaerztlicher-notdienst/">Zahnärztlicher Notdienst</a></li>
+            </ul>
+          </li>
+          <li><a class="menu-link" href="https://sanadens.de/kontakt-2/">Kontakt</a></li>
         </ul>
-        <a class="btn btn-teal" href="https://sanadens.de/termin-vereinbaren/"><svg class="icon" aria-hidden="true"><use href="../lp-assets/img/sprite.svg#i-calendar"/></svg>Termin vereinbaren</a>
+        <a class="btn btn-teal" href="https://termin.teemer.de/calendar/E52763053EAFC8A92F50293CA57422AA" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="../lp-assets/img/sprite.svg#i-calendar"/></svg>Termin vereinbaren</a>
       </nav>
     </div>
   </header>
@@ -362,8 +396,8 @@
       </div>
       <div class="f-bottom">
         <nav class="f-legal" aria-label="Rechtliches">
-          <a href="https://sanadens.de/impressum">Impressum</a>
-          <a href="https://sanadens.de/datenschutz">Datenschutz</a>
+          <a href="https://sanadens.de/impressum/">Impressum</a>
+          <a href="https://sanadens.de/datenschutz/">Datenschutz</a>
         </nav>
         <div class="f-social">
           <a href="https://www.facebook.com/SanaDens.Zahnarztpraxis" target="_blank" rel="noopener" aria-label="SanaDens auf Facebook"><svg class="icon" aria-hidden="true"><use href="../lp-assets/img/sprite.svg#i-facebook"/></svg></a>
