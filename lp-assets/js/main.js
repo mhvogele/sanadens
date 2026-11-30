@@ -49,6 +49,12 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
+  /* FAQ: immer nur eine Antwort offen. Moderne Browser erledigen das über name="faq", das hier ist der Fallback für ältere */
+  const faqItems = [...document.querySelectorAll('.faq-item')];
+  faqItems.forEach(d => d.addEventListener('toggle', () => {
+    if (d.open) faqItems.forEach(o => { if (o !== d && o.open) o.open = false; });
+  }));
+
   /* Beim Wechsel auf Desktop-Breite mobiles Menü zurücksetzen */
   matchMedia('(min-width: 1025px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 })();
