@@ -1,0 +1,23 @@
+# lp-api – Google-Bewertungen
+
+`google-reviews.php` holt über die **Places API (New)** Gesamtnote, Anzahl und bis zu 5 Bewertungen
+(Google wählt sie nach Relevanz aus), speichert sie 24 h in `cache/` und gibt sie als JSON aus.
+Die Landingpages und WordPress laden nur diese Datei vom eigenen Server – kein Google-Skript im Browser.
+
+## Einrichtung
+1. In der Google Cloud Console „Places API (New)“ aktivieren, API-Key anlegen,
+   auf diese API und die IP-Adresse des Webservers beschränken.
+2. Place ID von SanaDens ermitteln.
+3. `config.sample.php` nach `config.php` kopieren und beides eintragen (`config.php` ist in `.gitignore`).
+4. Ordner `lp-api/` in den Webroot hochladen, `cache/` muss für PHP beschreibbar sein.
+5. Test: `https://sanadens.de/lp-api/google-reviews.php` muss JSON liefern.
+
+## In WordPress nutzen
+Den Abschnitt `<section class="reviews" data-reviews-src="/lp-api/google-reviews.php">…</section>`
+aus `burgau/index.html` in einen Block „Individuelles HTML“ kopieren und `lp-assets/css/style.css`
+sowie `lp-assets/js/main.js` einbinden (oder nur die Abschnitte „Google-Bewertungen“ daraus übernehmen).
+
+## Hinweise
+- Texte nicht kürzen oder verändern, Quelle „Google“ und Autorennamen mit Link sichtbar lassen.
+- Profilbilder der Verfasser werden bewusst nicht geladen (wären Anfragen an Google-Server).
+- Nutzungsbedingungen der Places API zum Zwischenspeichern vor dem Livegang prüfen.

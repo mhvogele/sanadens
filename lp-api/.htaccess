@@ -1,0 +1,5 @@
+# Konfiguration und Cache nicht direkt abrufbar machen
+<FilesMatch "^config(\.sample)?\.php$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 403 ^/lp-api/cache/

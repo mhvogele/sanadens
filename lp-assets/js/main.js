@@ -55,6 +55,44 @@
     if (d.open) faqItems.forEach(o => { if (o !== d && o.open) o.open = false; });
   }));
 
+  /* Google-Bewertungen: Daten vom eigenen Server laden und als Karten ausgeben.
+     Ohne JavaScript oder ohne Daten bleibt nur der Link „Alle Bewertungen auf Google“ sichtbar. */
+  const rv = document.querySelector('.reviews[data-reviews-src]');
+  if (rv) {
+    const SPRITE = '../lp-assets/img/sprite.svg';
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const stars = n => Array.from({ length: 5 }, (_, i) =>
+      `<svg aria-hidden="true"><use href="${SPRITE}#${i < Math.round(n) ? 'i-star' : 'i-star-o'}"/></svg>`).join('');
+    const fmt = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const date = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' }); };
+    fetch(rv.dataset.reviewsSrc, { headers: { Accept: 'application/json' } })
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(d => {
+        if (!d || !Array.isArray(d.reviews)) return;
+        if (d.rating) {
+          const sc = rv.querySelector('.reviews-score');
+          sc.querySelector('.score-num').textContent = fmt.format(d.rating);
+          sc.querySelector('.stars').innerHTML = stars(d.rating);
+          sc.querySelector('.score-count').textContent = `von 5 Sternen aus ${d.count} Bewertungen auf Google`;
+          sc.hidden = false;
+        }
+        if (d.mapsUri) rv.querySelector('.reviews-all').href = d.mapsUri;
+        const list = rv.querySelector('.reviews-list');
+        list.classList.toggle('is-5', d.reviews.length === 5);
+        list.innerHTML = d.reviews.map(r => {
+          const name = esc(r.author || 'Google-Nutzer');
+          const author = r.authorUri ? `<a href="${esc(r.authorUri)}" target="_blank" rel="noopener nofollow">${name}</a>` : name;
+          return `<li class="review">
+            <div class="review-head"><span class="review-avatar" aria-hidden="true">${esc((r.author || 'G').trim().charAt(0).toUpperCase())}</span>
+              <div><p class="review-author">${author}</p><p class="review-date">${esc(date(r.time) || r.relative)}</p></div></div>
+            <p class="stars" role="img" aria-label="${r.rating} von 5 Sternen">${stars(r.rating)}</p>
+            <p class="review-text">${esc(r.text)}</p>
+          </li>`;
+        }).join('');
+      })
+      .catch(() => {});
+  }
+
   /* Beim Wechsel auf Desktop-Breite mobiles Menü zurücksetzen */
   matchMedia('(min-width: 1025px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 })();

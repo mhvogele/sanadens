@@ -439,3 +439,45 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
   .services-img { padding: 62px 84px 0 0; }
   .services-img::before { background-size: 30px 30px; }
 }
+
+/* ==========================================================================
+   Google-Bewertungen (Daten von /lp-api/google-reviews.php)
+   ========================================================================== */
+.reviews { --hl: #0074a7; margin: 175px 0; }
+.reviews-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; }
+.reviews .eyebrow { text-align: left; color: var(--hl); }
+.reviews h2 { font-family: var(--font-head); font-weight: 600; font-size: clamp(32px, 3.8vw, 52px); line-height: 1.15; color: var(--dark); margin-top: 14px; max-width: 900px; }
+.reviews-score { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.score-num { font-family: var(--font-head); font-weight: 600; font-size: 44px; line-height: 1; color: var(--dark); }
+.score-count { font-size: 15px; }
+.stars { display: inline-flex; gap: 2px; color: #e8a317; }
+.stars svg { width: 20px; height: 20px; }
+.reviews-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 44px; }
+/* Bei genau 5 Bewertungen: 3 oben, 2 unten statt 4 + 1 */
+@media (min-width: 1025px) {
+  .reviews-list.is-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .reviews-list.is-5 .review { grid-column: span 2; }
+  .reviews-list.is-5 .review:nth-child(n+4) { grid-column: span 3; }
+}
+.review {
+  display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 12px; background: var(--white);
+  box-shadow: 0 10px 40px rgba(30, 50, 70, .09), 0 1px 3px rgba(30, 50, 70, .06);
+}
+.review-head { display: flex; align-items: center; gap: 12px; }
+.review-avatar {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%;
+  background: var(--hl); color: var(--white); font-family: var(--font-head); font-weight: 600; font-size: 17px;
+}
+.review-author { font-weight: 600; line-height: 1.3; }
+.review-author a { text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color .2s; }
+.review-author a:hover { text-decoration-color: currentColor; }
+.review-date { font-size: 14px; color: #5f6b73; }
+.review .stars svg { width: 18px; height: 18px; }
+.review-text { font-size: 16px; line-height: 1.65; white-space: pre-line; }
+.reviews-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px 40px; flex-wrap: wrap; margin-top: 40px; }
+.reviews-source { font-size: 14px; color: #5f6b73; max-width: 560px; }
+
+@media (max-width: 760px) {
+  .reviews { margin: 96px 0; }
+  .score-num { font-size: 36px; }
+}

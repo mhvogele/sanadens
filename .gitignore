@@ -2,3 +2,5 @@
 Thumbs.db
 node_modules/
 *.log
+lp-api/config.php
+lp-api/cache/
