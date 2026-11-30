@@ -143,12 +143,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-
   display: grid; grid-template-columns: 1fr auto auto; gap: 48px 80px; align-items: start;
   padding: clamp(72px, 9vw, 120px) 0 clamp(56px, 6vw, 68px);
 }
-.f-brand { padding-left: 32px; }
 .f-logo { display: inline-block; color: var(--white); }
 .f-logo svg { width: 220px; height: auto; aspect-ratio: 969 / 266; }
 .f-brand p { margin-top: 30px; }
 .f-title { font-family: var(--font-head); font-weight: 600; font-size: 25px; line-height: 1.2; margin-bottom: 18px; }
-.f-contact { min-width: 330px; padding-right: 50px; }
+.f-contact { min-width: 330px; }
 .f-regions li + li { margin-top: 4px; }
 .f-regions a { font-weight: 500; transition: color .2s; }
 .f-regions a:hover { color: var(--teal); }
@@ -163,7 +162,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px 24px;
   border-top: 1px solid var(--line-dark); padding: 24px 0 52px; font-size: 14px;
 }
-.f-legal { display: flex; gap: 6px 16px; flex-wrap: wrap; padding-left: 10px; }
+.f-legal { display: flex; gap: 6px 16px; flex-wrap: wrap; }
 .f-legal a:hover, .f-copy a:hover { color: var(--teal); }
 .f-social { display: flex; gap: 6px; }
 .f-social a {
@@ -173,7 +172,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-
 }
 .f-social a:hover { background: var(--teal-ui); }
 .f-social .icon { width: 13px; height: 13px; }
-.f-copy { justify-self: end; text-align: right; padding-right: 18px; }
+.f-copy { justify-self: end; text-align: right; }
 
 /* ==========================================================================
    Responsive
@@ -216,10 +215,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-
   .nav-open .burger-lines span:nth-child(2) { opacity: 0; }
   .nav-open .burger-lines span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  .f-brand { padding-left: 0; }
-  .f-contact { padding-right: 0; }
-  .f-legal { padding-left: 0; }
-  .f-copy { padding-right: 0; }
 }
 
 @media (max-width: 1024px) {
@@ -382,6 +377,9 @@ html:not(.js) .burger { display: none; }
 .contact .eyebrow { text-align: left; color: var(--hl); }
 .contact h2 { font-family: var(--font-head); font-weight: 600; font-size: clamp(34px, 4.4vw, 60px); line-height: 1.15; color: var(--dark); margin-top: 14px; }
 .contact-line { display: block; width: 76px; height: 3px; background: var(--hl); margin-top: 40px; }
+.contact-text { margin-top: 32px; max-width: 520px; }
+.contact-text p + p { margin-top: 16px; }
+.contact-text a { color: var(--hl); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .contact-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
 .c-card {
   display: flex; flex-direction: column; align-items: center; text-align: center;
@@ -412,7 +410,7 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
 /* ==========================================================================
    Leistungen (kompakte Übersicht mit Bild)
    ========================================================================== */
-.services { --hl: #0074a7; margin: 175px 0; }
+.services { --hl: #0074a7; margin: 175px 0; overflow-x: clip; }
 .services-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 80px; align-items: center; }
 .services .eyebrow { text-align: left; color: var(--hl); }
 .services h2 { font-family: var(--font-head); font-weight: 600; font-size: clamp(32px, 3.8vw, 52px); line-height: 1.15; color: var(--dark); margin-top: 14px; }
@@ -420,10 +418,14 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
 .services-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 40px; margin: 40px 0 48px; }
 .services-list li { display: flex; align-items: center; gap: 14px; font-weight: 500; line-height: 1.35; }
 .services-list .icon { width: 22px; height: 22px; color: var(--hl); }
+.services-img figcaption { position: relative; margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.cap-name { font-family: var(--font-head); font-weight: 600; font-size: 18px; color: var(--dark); }
+.cap-role { font-size: 15px; color: #5f6b73; }
+
 /* Punktraster hinter dem Bild, oben rechts (Quadrate in #0074a7, Abstand 45 px) */
-.services-img { position: relative; margin: 0; padding: 92px 128px 0 0; }
+.services-img { position: relative; margin: 0; padding: 92px 0 0 0; }
 .services-img::before {
-  content: ""; position: absolute; top: 0; right: 0; width: 58%; height: 46%;
+  content: ""; position: absolute; top: 0; right: -76px; width: 64%; height: 46%; /* ragt rechts über die Inhaltskante hinaus, Bild schließt bündig ab */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='45'%3E%3Crect width='7' height='7' fill='%230074a7'/%3E%3C/svg%3E");
   background-size: 45px 45px; background-position: right top;
 }
@@ -436,6 +438,70 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
 @media (max-width: 760px) {
   .services { margin: 96px 0; }
   .services-list { grid-template-columns: 1fr; gap: 16px; }
-  .services-img { padding: 62px 84px 0 0; }
+  .services-img { padding: 62px 0 0 0; }
   .services-img::before { background-size: 30px 30px; }
+}
+
+/* ==========================================================================
+   Google-Bewertungen (Daten von /lp-api/google-reviews.php)
+   ========================================================================== */
+/* Vollflächiges Praxisfoto (Wartezimmer) im Hintergrund, darüber 70 % Schwarz */
+.reviews { --hl: #0074a7; position: relative; isolation: isolate; overflow: hidden; margin: 175px 0; padding: clamp(64px, 6vw, 90px) 0; color: var(--white); }
+.reviews-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.reviews::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0, 0, 0, .7); }
+.reviews-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; }
+.reviews .eyebrow { text-align: left; color: var(--white); }
+.reviews h2 { font-family: var(--font-head); font-weight: 600; font-size: clamp(28px, 3vw, 40px); line-height: 1.2; color: var(--white); margin-top: 10px; max-width: 760px; }
+.reviews-score { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.score-num { font-family: var(--font-head); font-weight: 600; font-size: 36px; line-height: 1; color: var(--white); }
+.score-count { font-size: 15px; }
+.stars { display: inline-flex; gap: 2px; color: #e8a317; }
+.stars svg { width: 20px; height: 20px; }
+.reviews-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 32px; }
+/* Bei genau 5 Bewertungen: 3 oben, 2 unten statt 4 + 1 */
+@media (min-width: 1025px) {
+  .reviews-list.is-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .reviews-list.is-5 .review { grid-column: span 2; }
+  .reviews-list.is-5 .review:nth-child(n+4) { grid-column: span 3; }
+}
+.review {
+  color: var(--text); display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 10px; background: var(--white);
+  box-shadow: 0 10px 40px rgba(30, 50, 70, .09), 0 1px 3px rgba(30, 50, 70, .06);
+}
+.review-head { display: flex; align-items: center; gap: 12px; }
+.review-avatar {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--hl); color: var(--white); font-family: var(--font-head); font-weight: 600; font-size: 17px;
+}
+.review-author { font-weight: 600; line-height: 1.3; }
+.review-author a { text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color .2s; }
+.review-author a:hover { text-decoration-color: currentColor; }
+.review-date { font-size: 14px; color: #5f6b73; }
+.review .stars svg { width: 16px; height: 16px; }
+.review-text { font-size: 15px; line-height: 1.6; white-space: pre-line; }
+.reviews-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px 40px; flex-wrap: wrap; margin-top: 28px; }
+.reviews-source { font-size: 14px; color: var(--white); max-width: 560px; }
+
+@media (max-width: 760px) {
+  .reviews { margin: 96px 0; padding: 52px 0; }
+  .score-num { font-size: 32px; }
+}
+
+/* ==========================================================================
+   Schwerpunkt pro Ort (zwischen Leistungen und Bewertungen)
+   ========================================================================== */
+.focus { --hl: #0074a7; margin: 175px 0; }
+.focus-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
+.focus .eyebrow { text-align: left; color: var(--hl); }
+.focus h2 { font-family: var(--font-head); font-weight: 600; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.15; color: var(--dark); margin-top: 14px; }
+.focus-line { display: block; width: 76px; height: 3px; background: var(--hl); margin-top: 36px; }
+.focus-text p + p { margin-top: 16px; }
+.focus-text .btn { margin-top: 32px; }
+
+@media (max-width: 1024px) {
+  .focus-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .focus { margin: 96px 0; }
+  .focus-line { margin-top: 24px; }
 }
