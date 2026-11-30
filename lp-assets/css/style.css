@@ -140,7 +140,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-
    ========================================================================== */
 .site-footer { background: var(--dark); color: var(--white); font-size: 16px; }
 .f-top {
-  display: grid; grid-template-columns: 1fr auto; gap: 48px 80px; align-items: start;
+  display: grid; grid-template-columns: 1fr auto auto; gap: 48px 80px; align-items: start;
   padding: clamp(72px, 9vw, 120px) 0 clamp(56px, 6vw, 68px);
 }
 .f-brand { padding-left: 32px; }
@@ -149,6 +149,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-
 .f-brand p { margin-top: 30px; }
 .f-title { font-family: var(--font-head); font-weight: 600; font-size: 25px; line-height: 1.2; margin-bottom: 18px; }
 .f-contact { min-width: 330px; padding-right: 50px; }
+.f-regions li + li { margin-top: 4px; }
+.f-regions a { font-weight: 500; transition: color .2s; }
+.f-regions a:hover { color: var(--teal); }
+.f-regions a[aria-current="page"] { color: var(--teal); }
 .f-contact address { font-style: normal; }
 .f-contact li + li { margin-top: 4px; }
 .f-contact a { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; transition: color .2s; }
@@ -181,6 +185,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-
 
 @media (max-width: 1024px) {
   :root { --header-h: 80px; }
+  .f-top { grid-template-columns: 1fr 1fr; }
+  .f-brand { grid-column: 1 / -1; }
   .logo svg { width: 180px; }
   .burger { display: inline-flex; position: relative; z-index: 2; }
 
