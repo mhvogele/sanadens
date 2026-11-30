@@ -444,18 +444,19 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
    Google-Bewertungen (Daten von /lp-api/google-reviews.php)
    ========================================================================== */
 /* Vollflächiges Praxisfoto im Hintergrund, darüber 50 % Schwarz */
-.reviews { --hl: #0074a7; position: relative; isolation: isolate; overflow: hidden; margin: 175px 0; padding: clamp(80px, 9vw, 130px) 0; color: var(--white); }
+.reviews { --hl: #0074a7; position: relative; isolation: isolate; overflow: hidden; margin: 175px 0; padding: clamp(64px, 6vw, 90px) 0; color: var(--white); }
+.reviews > .wrap { max-width: calc(1100px + 2 * var(--gutter)); }
 .reviews-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.reviews::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0, 0, 0, .5); }
+.reviews::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(0, 0, 0, .65); }
 .reviews-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; }
 .reviews .eyebrow { text-align: left; color: var(--white); }
-.reviews h2 { font-family: var(--font-head); font-weight: 600; font-size: clamp(32px, 3.8vw, 52px); line-height: 1.15; color: var(--white); margin-top: 14px; max-width: 900px; }
+.reviews h2 { font-family: var(--font-head); font-weight: 600; font-size: clamp(28px, 3vw, 40px); line-height: 1.2; color: var(--white); margin-top: 10px; max-width: 760px; }
 .reviews-score { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.score-num { font-family: var(--font-head); font-weight: 600; font-size: 44px; line-height: 1; color: var(--white); }
+.score-num { font-family: var(--font-head); font-weight: 600; font-size: 36px; line-height: 1; color: var(--white); }
 .score-count { font-size: 15px; }
 .stars { display: inline-flex; gap: 2px; color: #e8a317; }
 .stars svg { width: 20px; height: 20px; }
-.reviews-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 44px; }
+.reviews-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 32px; }
 /* Bei genau 5 Bewertungen: 3 oben, 2 unten statt 4 + 1 */
 @media (min-width: 1025px) {
   .reviews-list.is-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -463,24 +464,24 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
   .reviews-list.is-5 .review:nth-child(n+4) { grid-column: span 3; }
 }
 .review {
-  color: var(--text); display: flex; flex-direction: column; gap: 14px; padding: 28px 26px; border-radius: 12px; background: var(--white);
+  color: var(--text); display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 10px; background: var(--white);
   box-shadow: 0 10px 40px rgba(30, 50, 70, .09), 0 1px 3px rgba(30, 50, 70, .06);
 }
 .review-head { display: flex; align-items: center; gap: 12px; }
 .review-avatar {
-  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%;
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%;
   background: var(--hl); color: var(--white); font-family: var(--font-head); font-weight: 600; font-size: 17px;
 }
 .review-author { font-weight: 600; line-height: 1.3; }
 .review-author a { text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color .2s; }
 .review-author a:hover { text-decoration-color: currentColor; }
 .review-date { font-size: 14px; color: #5f6b73; }
-.review .stars svg { width: 18px; height: 18px; }
-.review-text { font-size: 16px; line-height: 1.65; white-space: pre-line; }
-.reviews-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px 40px; flex-wrap: wrap; margin-top: 40px; }
+.review .stars svg { width: 16px; height: 16px; }
+.review-text { font-size: 15px; line-height: 1.6; white-space: pre-line; }
+.reviews-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px 40px; flex-wrap: wrap; margin-top: 28px; }
 .reviews-source { font-size: 14px; color: var(--white); max-width: 560px; }
 
 @media (max-width: 760px) {
-  .reviews { margin: 96px 0; padding: 64px 0; }
-  .score-num { font-size: 36px; }
+  .reviews { margin: 96px 0; padding: 52px 0; }
+  .score-num { font-size: 32px; }
 }
