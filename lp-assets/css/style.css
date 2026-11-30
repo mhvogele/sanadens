@@ -269,4 +269,5 @@ html:not(.js) .burger { display: none; }
 
 @media (max-width: 760px) {
   .side-btn { display: none; }
-  .nav-open .side-bar { display: none; }
+}
+.nav-open .side-bar { display: none; }
