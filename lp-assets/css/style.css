@@ -3,6 +3,7 @@
    ========================================================================== */
 
 /* Schriften – selbst gehostet (DSGVO), Lizenzen in lp-assets/fonts/ */
+@font-face { font-family: "Poppins"; font-weight: 200; font-style: normal; font-display: swap; src: url("../fonts/poppins-latin-200-normal.woff2") format("woff2"); }
 @font-face { font-family: "Poppins"; font-weight: 300; font-style: normal; font-display: swap; src: url("../fonts/poppins-latin-300-normal.woff2") format("woff2"); }
 @font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/poppins-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Poppins"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/poppins-latin-600-normal.woff2") format("woff2"); }
@@ -346,11 +347,11 @@ html:not(.js) .burger { display: none; }
 .hero-content { max-width: 920px; }
 /* Kicker: Highlight-Farbe der Website. #0074a7 hätte auf dem dunklen Bild nur ca. 2,9:1 Kontrast,
    deshalb hier das Türkis der Buttons (#66cccc, ca. 7:1) */
-.hero-badge { font-family: var(--font-head); font-weight: 300; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; color: var(--teal-ui); }
+.hero-badge { font-family: var(--font-head); font-weight: 200; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.3; color: var(--teal-ui); }
 .hero h1 { margin-top: 10px; font-family: var(--font-head); }
 .h1-main { display: block; font-weight: 700; font-size: clamp(38px, 5vw, 72px); line-height: 1.08; }
 @media (min-width: 761px) { .h1-main { white-space: nowrap; } }
-.h1-sub { display: block; margin-top: 14px; font-weight: 500; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.3; }
+.h1-sub { display: block; margin-top: 14px; font-weight: 300; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.3; }
 .hero-text { margin-top: 22px; max-width: 800px; font-size: 18px; line-height: 1.65; }
 .hero-cta { margin-top: 32px; }
 .hero-cta .icon { transition: transform .2s; }
