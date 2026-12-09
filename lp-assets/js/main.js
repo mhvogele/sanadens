@@ -1,5 +1,9 @@
 // SanaDens – gemeinsames JavaScript für alle Landingpages
 (() => {
+  // Pfade relativ zu dieser Datei (lp-assets/js/main.js) auflösen, nicht zur Seite –
+  // funktioniert dadurch in jedem Ordner und in jeder Vorschau.
+  const BASE = document.currentScript ? document.currentScript.src : location.href;
+  const asset = p => new URL(p, BASE).href;
   const body = document.body;
   const burger = document.querySelector('.burger');
   const nav = document.getElementById('hauptnavigation');
@@ -59,7 +63,7 @@
      Ohne JavaScript oder ohne Daten bleibt nur der Link „Alle Bewertungen auf Google“ sichtbar. */
   const rv = document.querySelector('.reviews[data-reviews-src]');
   if (rv) {
-    const SPRITE = '../lp-assets/img/sprite.svg';
+    const SPRITE = asset('../img/sprite.svg');
     const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const stars = n => Array.from({ length: 5 }, (_, i) =>
       `<svg aria-hidden="true"><use href="${SPRITE}#${i < Math.round(n) ? 'i-star' : 'i-star-o'}"/></svg>`).join('');
@@ -68,7 +72,7 @@
     /* Musterdaten (noch keine Google-Anbindung): nie auf der Live-Domain zeigen, dort Abschnitt ausblenden.
        In Vorschau/Test werden sie mit deutlichem Hinweis angezeigt. */
     const LIVE = /(^|\.)sanadens\.de$/.test(location.hostname);
-    const SAMPLE = '../lp-api/sample-reviews.json';
+    const SAMPLE = asset('../../lp-api/sample-reviews.json');
     const getJson = u => fetch(u, { headers: { Accept: 'application/json' } }).then(r => (r.ok ? r.json() : Promise.reject(r.status)));
     getJson(rv.dataset.reviewsSrc)
       .catch(() => (LIVE ? Promise.reject() : getJson(SAMPLE)))
