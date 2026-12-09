@@ -24,8 +24,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from orte_content import CONTENT, focus_section, extra_faq
 
-ROOT = Path(__file__).resolve().parent.parent / "zahnarzt"   # alle Landingpages liegen in einem Ordner
-BASE_URL = "https://sanadens.de/zahnarzt/"
+ROOT = Path(__file__).resolve().parent.parent
 SRC_IMG = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 TEMPLATE = (ROOT / "burgau/index.html").read_text(encoding="utf-8")
 
@@ -182,7 +181,7 @@ def build(slug, cfg):
     n = cfg["name"]
     p = apply_local(TEMPLATE, slug)
     title = f"Zahnarzt {n} – SanaDens Praxis für Zahnmedizin"
-    url = f"{BASE_URL}{slug}/"
+    url = f"https://sanadens.de/{slug}/"
     hero = cfg["hero_slug"]
     widths = cfg.get("_hero_widths", [800, 1400, 1920])
     srcset = ", ".join(f"img/{hero}-{w}.webp {w}w" for w in widths)
@@ -194,8 +193,8 @@ def build(slug, cfg):
     p = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{title}">', p)
     p = sub1(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', p)
     p = sub1(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', p)
-    p = re.sub(r'("@id": |"url": )"https://sanadens\.de/zahnarzt/burgau/', lambda m: m.group(1) + '"' + url, p)
-    p = re.sub(r'https://sanadens\.de/zahnarzt/burgau/img/[^"]+-og\.jpg', f"{BASE_URL}{slug}/img/{hero}-og.jpg", p)
+    p = re.sub(r'("@id": |"url": )"https://sanadens\.de/burgau/', lambda m: m.group(1) + '"' + url, p)
+    p = re.sub(r'https://sanadens\.de/burgau/img/[^"]+-og\.jpg', f"https://sanadens.de/{slug}/img/{hero}-og.jpg", p)
     p = sub1(r'<meta property="og:image:alt" content="[^"]*">', f'<meta property="og:image:alt" content="{cfg["hero_alt"]}">', p)
     p = sub1(r'<link rel="preload" as="image" imagesrcset="[^"]*"', f'<link rel="preload" as="image" imagesrcset="{srcset}"', p)
 

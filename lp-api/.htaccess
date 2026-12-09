@@ -2,4 +2,4 @@
 <FilesMatch "^config(\.sample)?\.php$">
   Require all denied
 </FilesMatch>
-RedirectMatch 403 /lp-api/cache/
+RedirectMatch 403 ^/lp-api/cache/
