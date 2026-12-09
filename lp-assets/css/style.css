@@ -517,6 +517,7 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
 .review .stars svg { width: 16px; height: 16px; }
 .review-text { font-size: 15px; line-height: 1.6; white-space: pre-line; }
 .reviews-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px 40px; flex-wrap: wrap; margin-top: 28px; }
+.reviews-sample { margin-top: 24px; padding: 10px 16px; border: 2px dashed #ffd54a; border-radius: 8px; background: rgba(0,0,0,.45); color: #ffd54a; font-weight: 500; font-size: 15px; }
 .reviews-source { font-size: 14px; color: var(--white); max-width: 560px; }
 
 @media (max-width: 760px) {

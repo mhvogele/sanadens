@@ -17,6 +17,13 @@ Den Abschnitt `<section class="reviews" data-reviews-src="/lp-api/google-reviews
 aus `burgau/index.html` in einen Block „Individuelles HTML“ kopieren und `lp-assets/css/style.css`
 sowie `lp-assets/js/main.js` einbinden (oder nur die Abschnitte „Google-Bewertungen“ daraus übernehmen).
 
+## Musterdaten (solange nicht eingerichtet)
+Fehlt `config.php` oder enthält sie noch Platzhalter, liefert `google-reviews.php` den Inhalt von
+`sample-reviews.json` (markiert mit `"sample": true`) statt eines Fehlers. `main.js` zeigt diese
+Musterdaten nur außerhalb von sanadens.de an, mit gelbem Hinweis „Musterdaten zur Vorschau“.
+Auf der Live-Domain wird der Bewertungsabschnitt stattdessen ausgeblendet, damit nie erfundene
+Bewertungen öffentlich erscheinen.
+
 ## Hinweise
 - Texte nicht kürzen oder verändern, Quelle „Google“ und Autorennamen mit Link sichtbar lassen.
 - Profilbilder der Verfasser werden bewusst nicht geladen (wären Anfragen an Google-Server).
