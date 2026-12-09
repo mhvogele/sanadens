@@ -10,17 +10,20 @@ Gilt als Checkliste für Burgau und für jede daraus abgeleitete Seite.
 Die Landingpages sind statisches HTML. Sie liegen als echte Ordner im WordPress-Root:
 
 ```
-<webroot>/            ← WordPress (wp-admin, wp-content, index.php …)
-├── lp-assets/        ← gemeinsame Assets aller Landingpages
-├── burgau/index.html → https://<domain>/burgau/
-├── krumbach/index.html
-└── …
+<webroot>/                     ← WordPress (wp-admin, wp-content, index.php …)
+└── zahnarzt/                  ← alles für die Landingpages in einem Ordner
+    ├── lp-assets/             ← gemeinsame Assets aller Landingpages
+    ├── lp-api/                ← Google-Bewertungen (PHP)
+    ├── lp-sitemap.xml
+    ├── burgau/index.html      → https://<domain>/zahnarzt/burgau/
+    ├── krumbach/index.html
+    └── …
 ```
 
 - Apache (Standard-`.htaccess` von WordPress) und nginx (`try_files $uri $uri/ /index.php`) liefern existierende Ordner **vor** WordPress aus. Es ist keine Änderung an WordPress nötig.
-- In WordPress darf es **keine Seite oder kein Beitrag mit demselben Slug** geben (`burgau`, `krumbach` …). Sonst gibt es zwei Inhalte für eine URL.
+- In WordPress darf es **keine Seite oder kein Beitrag mit dem Slug `zahnarzt`** geben. Sonst gibt es zwei Inhalte für eine URL.
 - Assets heißen bewusst `lp-assets/`, damit sie nicht mit Ordnern von WordPress, Theme oder Plugins kollidieren.
-- URLs immer **mit abschließendem Slash** (`/burgau/`), auch im Canonical. `/burgau` leitet der Server automatisch auf `/burgau/` um.
+- URLs immer **mit abschließendem Slash** (`/zahnarzt/burgau/`), auch im Canonical. `/zahnarzt/burgau` leitet der Server automatisch auf `/zahnarzt/burgau/` um.
 - Caching- oder Security-Plugins (z. B. WP Rocket, Wordfence) betreffen die statischen Seiten nicht. Ein CDN (z. B. Cloudflare) dagegen schon, nach dem Deploy also den Cache leeren.
 
 ### Sitemap und interne Verlinkung
@@ -29,8 +32,8 @@ Die Landingpages sind statisches HTML. Sie liegen als echte Ordner im WordPress-
 - Die Landingpages verlinken zurück auf die Hauptseite (Logo, Footer, Impressum, Datenschutz).
 
 ### Deployment
-- Nur die Landingpage-Ordner und `lp-assets/` hochladen, **niemals den ganzen Webroot synchronisieren**.
-- Ein `--delete` (rsync) nur innerhalb dieser Ordner verwenden, nie auf den Webroot. Sonst ist WordPress weg.
+- Nur den Ordner `zahnarzt/` hochladen, **niemals den ganzen Webroot synchronisieren**.
+- Ein `--delete` (rsync) nur innerhalb von `zahnarzt/` verwenden, nie auf den Webroot. Sonst ist WordPress weg.
 - Gearbeitet wird auf `dev`, deployt wird ausschließlich der Stand von `main`.
 
 ---

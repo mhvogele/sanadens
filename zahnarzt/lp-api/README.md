@@ -9,13 +9,13 @@ Die Landingpages und WordPress laden nur diese Datei vom eigenen Server – kein
    auf diese API und die IP-Adresse des Webservers beschränken.
 2. Place ID von SanaDens ermitteln.
 3. `config.sample.php` nach `config.php` kopieren und beides eintragen (`config.php` ist in `.gitignore`).
-4. Ordner `lp-api/` in den Webroot hochladen, `cache/` muss für PHP beschreibbar sein.
-5. Test: `https://sanadens.de/lp-api/google-reviews.php` muss JSON liefern.
+4. Ordner `lp-api/` liegt in `zahnarzt/` (mit hochladen), `cache/` muss für PHP beschreibbar sein.
+5. Test: `https://sanadens.de/zahnarzt/lp-api/google-reviews.php` muss JSON liefern.
 
 ## In WordPress nutzen
-Den Abschnitt `<section class="reviews" data-reviews-src="/lp-api/google-reviews.php">…</section>`
-aus `burgau/index.html` in einen Block „Individuelles HTML“ kopieren und `lp-assets/css/style.css`
-sowie `lp-assets/js/main.js` einbinden (oder nur die Abschnitte „Google-Bewertungen“ daraus übernehmen).
+Den Abschnitt `<section class="reviews" data-reviews-src="../lp-api/google-reviews.php">…</section>`
+aus `zahnarzt/burgau/index.html` in einen Block „Individuelles HTML“ kopieren und `zahnarzt/lp-assets/css/style.css`
+sowie `zahnarzt/lp-assets/js/main.js` einbinden (oder nur die Abschnitte „Google-Bewertungen“ daraus übernehmen).
 
 ## Musterdaten (solange nicht eingerichtet)
 Fehlt `config.php` oder enthält sie noch Platzhalter, liefert `google-reviews.php` den Inhalt von
