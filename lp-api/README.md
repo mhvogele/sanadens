@@ -20,7 +20,7 @@ sowie `lp-assets/js/main.js` einbinden (oder nur die Abschnitte „Google-Bewert
 ## Musterdaten (solange nicht eingerichtet)
 Fehlt `config.php` oder enthält sie noch Platzhalter, liefert `google-reviews.php` den Inhalt von
 `sample-reviews.json` (markiert mit `"sample": true`) statt eines Fehlers. `main.js` zeigt diese
-Musterdaten nur außerhalb von sanadens.de an, mit gelbem Hinweis „Musterdaten zur Vorschau“.
+Musterdaten nur außerhalb von sanadens.de an (Namen „Muster A.“ usw., Texte beginnen mit „Musterbewertung:“).
 Auf der Live-Domain wird der Bewertungsabschnitt stattdessen ausgeblendet, damit nie erfundene
 Bewertungen öffentlich erscheinen.
 

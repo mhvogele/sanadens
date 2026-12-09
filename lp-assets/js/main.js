@@ -78,13 +78,7 @@
       .catch(() => (LIVE ? Promise.reject() : getJson(SAMPLE)))
       .then(d => {
         if (!d || !Array.isArray(d.reviews)) return;
-        if (d.sample) {
-          if (LIVE) { rv.hidden = true; return; }
-          const note = document.createElement('p');
-          note.className = 'reviews-sample';
-          note.textContent = 'Musterdaten zur Vorschau – keine echten Bewertungen. Die Google-Anbindung ist noch nicht eingerichtet.';
-          rv.querySelector('.reviews-list').before(note);
-        }
+        if (d.sample && LIVE) { rv.hidden = true; return; }
         if (d.rating) {
           const sc = rv.querySelector('.reviews-score');
           sc.querySelector('.score-num').textContent = fmt.format(d.rating);
