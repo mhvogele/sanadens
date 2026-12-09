@@ -12,15 +12,15 @@ Die Landingpages sind statisches HTML. Sie liegen als echte Ordner im WordPress-
 ```
 <webroot>/            ← WordPress (wp-admin, wp-content, index.php …)
 ├── lp-assets/        ← gemeinsame Assets aller Landingpages
-├── burgau/index.html → https://<domain>/burgau/
-├── krumbach/index.html
+├── zahnarzt-burgau/index.html   → https://<domain>/zahnarzt-burgau/
+├── zahnarzt-krumbach/index.html
 └── …
 ```
 
 - Apache (Standard-`.htaccess` von WordPress) und nginx (`try_files $uri $uri/ /index.php`) liefern existierende Ordner **vor** WordPress aus. Es ist keine Änderung an WordPress nötig.
-- In WordPress darf es **keine Seite oder kein Beitrag mit demselben Slug** geben (`burgau`, `krumbach` …). Sonst gibt es zwei Inhalte für eine URL.
+- In WordPress darf es **keine Seite oder kein Beitrag mit demselben Slug** geben (`zahnarzt-burgau`, `zahnarzt-krumbach` …). Sonst gibt es zwei Inhalte für eine URL.
 - Assets heißen bewusst `lp-assets/`, damit sie nicht mit Ordnern von WordPress, Theme oder Plugins kollidieren.
-- URLs immer **mit abschließendem Slash** (`/burgau/`), auch im Canonical. `/burgau` leitet der Server automatisch auf `/burgau/` um.
+- URLs immer **mit abschließendem Slash** (`/zahnarzt-burgau/`), auch im Canonical. `/zahnarzt-burgau` leitet der Server automatisch auf `/zahnarzt-burgau/` um.
 - Caching- oder Security-Plugins (z. B. WP Rocket, Wordfence) betreffen die statischen Seiten nicht. Ein CDN (z. B. Cloudflare) dagegen schon, nach dem Deploy also den Cache leeren.
 
 ### Sitemap und interne Verlinkung
