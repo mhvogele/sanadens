@@ -542,3 +542,10 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
   .focus { margin: 96px 0; }
   .focus-line { margin-top: 24px; }
 }
+
+/* Mobil (bis 768 px): Telefonnummer in der Topbar ausblenden, Neupatienten-Hinweis über die volle Breite */
+@media (max-width: 768px) {
+  .topbar-inner { padding: 0; max-width: none; }
+  .topbar .tb-phone { display: none; }
+  .tb-new { flex: 1 1 100%; }
+}
