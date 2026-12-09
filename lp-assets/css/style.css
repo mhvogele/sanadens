@@ -549,3 +549,7 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
   .topbar .tb-phone { display: none; }
   .tb-new { flex: 1 1 100%; }
 }
+
+/* Footer-Adresse zweizeilig (Praxisname + Anschrift): Icon an die erste Zeile */
+.f-contact address li:first-child a { align-items: flex-start; }
+.f-contact address li:first-child .icon { margin-top: 5px; }

@@ -14,7 +14,18 @@ declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');
 
-$cfg       = require __DIR__ . '/config.php';
+// Noch nicht eingerichtet (config.php fehlt oder enthält Platzhalter) → Musterdaten statt Fehler.
+// Die Musterdaten sind mit "sample": true markiert; main.js zeigt sie nur außerhalb der Live-Domain
+// und dann mit sichtbarem Hinweis an, auf sanadens.de wird der Abschnitt stattdessen ausgeblendet.
+$cfgFile = __DIR__ . '/config.php';
+$cfg     = is_file($cfgFile) ? require $cfgFile : [];
+if (empty($cfg['api_key']) || empty($cfg['place_id'])
+    || str_starts_with((string)$cfg['api_key'], 'HIER_') || str_starts_with((string)$cfg['place_id'], 'HIER_')) {
+    header('Cache-Control: no-store');
+    echo (string)file_get_contents(__DIR__ . '/sample-reviews.json');
+    exit;
+}
+
 $cacheFile = __DIR__ . '/cache/google-reviews.json';
 $ttl       = (int)($cfg['cache_ttl'] ?? 86400);
 

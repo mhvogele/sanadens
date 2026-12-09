@@ -68,8 +68,9 @@ ORTE = {
     "krumbach": {
         "name": "Krumbach",
         "ortsteile": ["Attenhausen", "Billenhausen", "Edenhausen", "Hohenraunau", "Niederraunau"],
+        "nachbarorte": ["Thannhausen", "Neuburg an der Kammel", "Ursberg"],
         "meta": "Zahnarzt für Krumbach: SanaDens – Praxis für Zahnmedizin nimmt Neupatienten auf und nimmt sich Zeit, auch für Angstpatienten. 185 kostenlose Parkplätze.",
-        "hero_text": "Wir nehmen Neupatientinnen und Neupatienten auf, aus Krumbach, Attenhausen, Billenhausen, Edenhausen, Hohenraunau und Niederraunau ebenso wie aus der ganzen Umgebung. Unsere Praxis im Gesundheitszentrum Jettingen-Scheppach erreichen Sie bequem über die Landstraße, mit 185 kostenlosen Parkplätzen direkt am Haus.",
+        "hero_text": "Wir nehmen Neupatientinnen und Neupatienten auf, aus Krumbach, Attenhausen, Billenhausen, Edenhausen, Hohenraunau, Niederraunau, Thannhausen, Neuburg an der Kammel und Ursberg ebenso wie aus der ganzen Umgebung. Unsere Praxis im Gesundheitszentrum Jettingen-Scheppach erreichen Sie bequem über die Landstraße, mit 185 kostenlosen Parkplätzen direkt am Haus.",
         "hero_src": ("20b2714d-image.jpg", None),
         "hero_slug": "zahnarztpraxis-krumbach-jettingen-scheppach-praxisflur",
         "hero_alt": "Praxisflur mit Blick ins Behandlungszimmer der Zahnarztpraxis SanaDens, Zahnarzt für Patienten aus Krumbach",
@@ -79,7 +80,7 @@ ORTE = {
         "svc_alt": "Mitarbeiterin der Zahnarztpraxis SanaDens im ruhigen Gespräch mit einer Patientin im Behandlungsstuhl, einfühlsame Zahnmedizin für Patienten aus Krumbach",
         "svc_title": "Zeit für Ihre Fragen – das Team von SanaDens",
         "caption": ("Zeit für Ihre Fragen", "Das Team von SanaDens"),
-        "faq_area": "Viele unserer Patientinnen und Patienten kommen aus Krumbach und den Stadtteilen Attenhausen, Billenhausen, Edenhausen, Hohenraunau und Niederraunau. Über die Landstraße erreichen Sie unsere Praxis in Jettingen-Scheppach gut, direkt am Haus stehen 185 kostenlose Parkplätze bereit. Auch aus Burgau, Günzburg, Ichenhausen und Zusmarshausen kommen viele Patientinnen und Patienten zu uns, ebenso aus dem weiteren Raum zwischen Ulm und Augsburg.",
+        "faq_area": "Viele unserer Patientinnen und Patienten kommen aus Krumbach und den Stadtteilen Attenhausen, Billenhausen, Edenhausen, Hohenraunau und Niederraunau sowie aus den Nachbarorten Thannhausen, Neuburg an der Kammel und Ursberg. Über die Landstraße erreichen Sie unsere Praxis in Jettingen-Scheppach gut, direkt am Haus stehen 185 kostenlose Parkplätze bereit. Auch aus Burgau, Günzburg, Ichenhausen und Zusmarshausen kommen viele Patientinnen und Patienten zu uns, ebenso aus dem weiteren Raum zwischen Ulm und Augsburg.",
         "contact": "Aus Krumbach erreichen Sie unsere Praxis bequem über die Landstraße, direkt am Gesundheitszentrum stehen 185 kostenlose Parkplätze bereit.",
     },
     "zusmarshausen": {
@@ -200,7 +201,7 @@ def build(slug, cfg):
     # Strukturierte Daten: Einzugsgebiet
     m = re.search(r'(<script type="application/ld\+json" id="praxis-ld">\n)(.*?)(\n  </script>)', p, re.S)
     ld = json.loads(m.group(2))
-    ld["areaServed"] = [{"@type": "City", "name": n}] + [{"@type": "Place", "name": o} for o in cfg["ortsteile"]]
+    ld["areaServed"] = [{"@type": "City", "name": n}] + [{"@type": "Place", "name": o} for o in cfg["ortsteile"]] + [{"@type": "City", "name": o} for o in cfg.get("nachbarorte", [])]
     p = p[:m.start(2)] + json.dumps(ld, ensure_ascii=False, indent=2) + p[m.end(2):]
 
     # Hero

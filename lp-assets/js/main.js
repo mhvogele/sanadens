@@ -1,5 +1,9 @@
 // SanaDens – gemeinsames JavaScript für alle Landingpages
 (() => {
+  // Pfade relativ zu dieser Datei (lp-assets/js/main.js) auflösen, nicht zur Seite –
+  // funktioniert dadurch in jedem Ordner und in jeder Vorschau.
+  const BASE = document.currentScript ? document.currentScript.src : location.href;
+  const asset = p => new URL(p, BASE).href;
   const body = document.body;
   const burger = document.querySelector('.burger');
   const nav = document.getElementById('hauptnavigation');
@@ -59,21 +63,27 @@
      Ohne JavaScript oder ohne Daten bleibt nur der Link „Alle Bewertungen auf Google“ sichtbar. */
   const rv = document.querySelector('.reviews[data-reviews-src]');
   if (rv) {
-    const SPRITE = '../lp-assets/img/sprite.svg';
+    const SPRITE = asset('../img/sprite.svg');
     const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const stars = n => Array.from({ length: 5 }, (_, i) =>
       `<svg aria-hidden="true"><use href="${SPRITE}#${i < Math.round(n) ? 'i-star' : 'i-star-o'}"/></svg>`).join('');
     const fmt = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const date = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' }); };
-    fetch(rv.dataset.reviewsSrc, { headers: { Accept: 'application/json' } })
-      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+    /* Musterdaten (noch keine Google-Anbindung): nie auf der Live-Domain zeigen, dort Abschnitt ausblenden.
+       In Vorschau/Test werden sie mit deutlichem Hinweis angezeigt. */
+    const LIVE = /(^|\.)sanadens\.de$/.test(location.hostname);
+    const SAMPLE = asset('../../lp-api/sample-reviews.json');
+    const getJson = u => fetch(u, { headers: { Accept: 'application/json' } }).then(r => (r.ok ? r.json() : Promise.reject(r.status)));
+    getJson(rv.dataset.reviewsSrc)
+      .catch(() => (LIVE ? Promise.reject() : getJson(SAMPLE)))
       .then(d => {
         if (!d || !Array.isArray(d.reviews)) return;
+        if (d.sample && LIVE) { rv.hidden = true; return; }
         if (d.rating) {
           const sc = rv.querySelector('.reviews-score');
           sc.querySelector('.score-num').textContent = fmt.format(d.rating);
           sc.querySelector('.stars').innerHTML = stars(d.rating);
-          sc.querySelector('.score-count').textContent = `von 5 Sternen aus ${d.count} Bewertungen auf Google`;
+          sc.querySelector('.score-count').textContent = d.sample ? 'von 5 Sternen (Musterwert)' : `von 5 Sternen aus ${d.count} Bewertungen auf Google`;
           sc.hidden = false;
         }
         if (d.mapsUri) rv.querySelector('.reviews-all').href = d.mapsUri;
@@ -90,7 +100,7 @@
           </li>`;
         }).join('');
       })
-      .catch(() => {});
+      .catch(() => { if (LIVE) rv.hidden = true; });
   }
 
   /* Beim Wechsel auf Desktop-Breite mobiles Menü zurücksetzen */

@@ -1,0 +1,13 @@
+{
+  "sample": true,
+  "rating": 4.8,
+  "count": 120,
+  "mapsUri": "",
+  "reviews": [
+    { "author": "Muster A.", "authorUri": "", "rating": 5, "time": "2026-11-20T10:00:00Z", "relative": "", "text": "Musterbewertung: Freundlicher Empfang, kurze Wartezeit und eine Behandlung, bei der jeder Schritt verständlich erklärt wurde." },
+    { "author": "Muster B.", "authorUri": "", "rating": 5, "time": "2026-11-02T10:00:00Z", "relative": "", "text": "Musterbewertung: Die Praxis ist modern und hell, die Terminbuchung online hat problemlos funktioniert." },
+    { "author": "Muster C.", "authorUri": "", "rating": 4, "time": "2026-10-15T10:00:00Z", "relative": "", "text": "Musterbewertung: Gute Beratung zu den verschiedenen Möglichkeiten, ohne Druck. Parkplätze direkt vor dem Haus." },
+    { "author": "Muster D.", "authorUri": "", "rating": 5, "time": "2026-09-28T10:00:00Z", "relative": "", "text": "Musterbewertung: Als Angstpatient habe ich mich gut aufgehoben gefühlt. Das Team hat sich viel Zeit genommen." },
+    { "author": "Muster E.", "authorUri": "", "rating": 5, "time": "2026-09-03T10:00:00Z", "relative": "", "text": "Musterbewertung: Professionelle Zahnreinigung, gründlich und angenehm. Gerne wieder." }
+  ]
+}
