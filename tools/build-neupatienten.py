@@ -39,9 +39,11 @@ ARROW = icon("i-arrow")
 TITLE = "Neupatienten – Zahnarzt Jettingen-Scheppach | SanaDens"
 META = ("Neupatienten willkommen: So läuft Ihr erster Termin bei SanaDens in Jettingen-Scheppach ab, "
         "was Sie mitbringen und wie Sie einfach online buchen.")
-HERO = "neupatienten-zahnarztpraxis-sanadens-empfang"
+HERO = "neupatienten-beratung-zahnarzt-jettingen-scheppach-sanadens"
 OG_IMG = f"{URL}img/{HERO}-og.jpg"
-OG_ALT = "Empfangsbereich der Zahnarztpraxis SanaDens im Gesundheitszentrum Jettingen-Scheppach"
+OG_ALT = "Mitarbeiterin der Zahnarztpraxis SanaDens in Jettingen-Scheppach erklärt einem Patienten im Behandlungsstuhl anhand einer Bildtafel den Befund"
+FAMILY = "familien-kinderzahnarzt-jettingen-scheppach-sanadens"
+FAMILY_ALT = "Zahnarzt bei SanaDens zeigt einem Jungen im Behandlungsstuhl an einem Gebissmodell das richtige Zähneputzen"
 
 
 def cut(pattern, flags=re.S):
@@ -98,19 +100,6 @@ SERVICES = [
     ("Angstpatienten", "https://sanadens.de/behandlung-von-angstpatienten/"),
     ("Digitales Röntgen", "https://sanadens.de/digitales-roentgen/"),
     ("Kiefergelenk-Beschwerden", "https://sanadens.de/kiefergelenkbeschwerden/"),
-]
-
-# Bildreihe im Behandlungsspektrum: (Datei-Stamm, Leistung, URL, Alt-Text, Bildunterschrift)
-PF_IMAGES = [
-    ("parodontitis-beratung-zahnarzt-jettingen-scheppach-sanadens", "Parodontitis", "https://sanadens.de/paradontitis/",
-     "Mitarbeiterin der Zahnarztpraxis SanaDens erklärt einem Patienten im Behandlungsstuhl anhand einer Bildtafel die Parodontitis",
-     "Verständliche Beratung zur Parodontitis-Behandlung"),
-    ("zahnersatz-zahnfarbe-bestimmen-zahnarzt-jettingen-scheppach-sanadens", "Zahnersatz", "https://sanadens.de/zahnersatz/",
-     "Zahnfarbbestimmung mit einem Farbring für passgenauen Zahnersatz in der Zahnarztpraxis SanaDens",
-     "Zahnersatz in der passenden Zahnfarbe"),
-    ("kinderzahnarzt-jettingen-scheppach-sanadens-zahnputztraining", "Kinderzahnheilkunde", "https://sanadens.de/kinderzahnheilkunde/",
-     "Zahnarzt bei SanaDens zeigt einem Jungen im Behandlungsstuhl an einem Gebissmodell das richtige Zähneputzen",
-     "Zahnputztraining in der Kinderzahnheilkunde"),
 ]
 
 # (Frage, Antwort-HTML). Die Antwort darf Links und <strong> enthalten; fürs JSON-LD werden Tags entfernt.
@@ -198,9 +187,10 @@ page_ld = {
     "about": {"@id": "https://sanadens.de/#praxis"},
     "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMG, "width": 1200, "height": 630, "caption": OG_ALT},
     "image": [
-        {"@type": "ImageObject", "url": f"{URL}img/{f}-1200.webp", "width": 1200, "height": 900,
-         "caption": cap, "description": alt, "contentLocation": {"@id": "https://sanadens.de/#praxis"}}
-        for f, _, _, alt, cap in PF_IMAGES
+        {"@type": "ImageObject", "url": f"{URL}img/{HERO}-1200.webp", "width": 1200, "height": 900,
+         "caption": "Beratung beim ersten Termin", "description": OG_ALT, "contentLocation": {"@id": "https://sanadens.de/#praxis"}},
+        {"@type": "ImageObject", "url": f"{URL}img/{FAMILY}-800.webp", "width": 800, "height": 600,
+         "caption": "Zahnputztraining für Kinder", "description": FAMILY_ALT, "contentLocation": {"@id": "https://sanadens.de/#praxis"}},
     ],
     "breadcrumb": {
         "@type": "BreadcrumbList",
@@ -241,19 +231,13 @@ angst_html = "\n".join(
 pf_html = "\n".join(
     f'          <li><a href="{u}">{icon("sd-mark")}{n}</a></li>' for n, u in SERVICES)
 
-pf_figs = "\n".join(
-    f'''          <li><a class="pf-fig" href="{u}">
-            <img src="img/{f}-800.webp" srcset="img/{f}-480.webp 480w, img/{f}-800.webp 800w, img/{f}-1200.webp 1200w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1320px) 31vw, 410px" width="1200" height="900" loading="lazy" decoding="async" alt="{alt}" title="{name} – SanaDens Praxis für Zahnmedizin, Jettingen-Scheppach">
-            <span class="pf-cap"><span class="pf-cap-name">{name}</span><span class="pf-cap-text">{cap}</span></span>
-          </a></li>''' for f, name, u, alt, cap in PF_IMAGES)
-
 faq_html = "\n".join(
     f'''        <details class="faq-item" name="faq"{" open" if i == 0 else ""}>
           <summary><h3>{q}</h3><span class="faq-icon" aria-hidden="true"></span></summary>
           <div class="faq-answer"><p>{a}</p></div>
         </details>''' for i, (q, a) in enumerate(FAQ))
 
-hero_srcset = ", ".join(f"img/{HERO}-{w}.webp {w}w" for w in (800, 1400, 1920))
+hero_srcset = ", ".join(f"img/{HERO}-{w}.webp {w}w" for w in (800, 1200))
 ANGST = "angstpatienten-zahnarztpraxis-sanadens"
 angst_srcset = ", ".join(f"img/{ANGST}-{w}.webp {w}w" for w in (400, 560, 720))
 
@@ -292,7 +276,7 @@ page = f'''<!DOCTYPE html>
 <body class="page-np">
   {chrome}
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-img" src="img/{HERO}-1400.webp" srcset="{hero_srcset}" sizes="100vw" width="1920" height="1080" fetchpriority="high" alt="{OG_ALT}" title="Willkommen bei SanaDens – Praxis für Zahnmedizin">
+      <img class="hero-img hero-img-np" src="img/{HERO}-1200.webp" srcset="{hero_srcset}" sizes="100vw" width="1200" height="900" fetchpriority="high" alt="{OG_ALT}" title="Beratung beim ersten Termin – SanaDens Praxis für Zahnmedizin, Jettingen-Scheppach">
       <div class="wrap hero-inner">
         <div class="hero-content">
           <p class="hero-badge">Neupatienten willkommen</p>
@@ -325,6 +309,10 @@ page = f'''<!DOCTYPE html>
           <h2 id="bring-title">Was Sie zum ersten Termin mitbringen</h2>
           <span class="focus-line" aria-hidden="true"></span>
           <p class="bring-note">Kommen Sie am besten ein paar Minuten früher. Dann können Sie den Anamnesebogen in Ruhe ausfüllen.</p>
+          <figure class="bring-fig">
+            <img src="img/{FAMILY}-800.webp" srcset="img/{FAMILY}-480.webp 480w, img/{FAMILY}-800.webp 800w" sizes="(max-width: 1024px) calc(100vw - 40px), 460px" width="800" height="600" loading="lazy" decoding="async" alt="{FAMILY_ALT}" title="Kinderzahnheilkunde bei SanaDens in Jettingen-Scheppach">
+            <figcaption>Ganze Familien sind willkommen: Kinder können ab dem ersten Milchzahn mitkommen.</figcaption>
+          </figure>
         </div>
         <ul class="check-list">
 {bring_html}
@@ -355,9 +343,6 @@ page = f'''<!DOCTYPE html>
         <p class="eyebrow">Leistungen</p>
         <h2 id="pf-title" class="sec-title">Unser Behandlungsspektrum</h2>
         <p class="sec-intro">Von der Vorsorge bis zum Zahnersatz: In unserer Praxis finden Sie moderne Zahnmedizin für die ganze Familie unter einem Dach.</p>
-        <ul class="pf-figs">
-{pf_figs}
-        </ul>
         <ul class="services-list pf-list">
 {pf_html}
         </ul>
