@@ -223,7 +223,7 @@ steps_html = "\n".join(
           </li>''' for i, (t, p) in enumerate(STEPS, 1))
 
 bring_html = "\n".join(
-    f'            <li>{icon("i-check")}<span><strong>{t}</strong> {d}</span></li>' for t, d in BRING)
+    f'            <li>{icon("sd-mark")}<span><strong>{t}</strong> {d}</span></li>' for t, d in BRING)
 
 angst_html = "\n".join(
     f'            <li>{icon("sd-mark")}{p}</li>' for p in ANGST_POINTS)

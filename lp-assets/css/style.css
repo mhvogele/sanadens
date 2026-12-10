@@ -605,7 +605,7 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
   display: flex; align-items: flex-start; gap: 16px; padding: 20px 24px; border-radius: 10px;
   background: #eef3f7; border: 1px solid #d5e0e8;
 }
-.check-list .icon { width: 24px; height: 24px; margin-top: 1px; color: var(--hl); }
+.check-list .icon { width: 26px; height: 26px; margin-top: 0; color: var(--hl); } /* SanaDens-Bildmarke als Aufzählungszeichen */
 .check-list strong { display: block; font-family: var(--font-head); font-weight: 600; font-size: 18px; color: var(--dark); }
 
 /* Angstpatienten: Layout der Leistungen, aber zwei Absätze und 2 × 2 Punkte */
