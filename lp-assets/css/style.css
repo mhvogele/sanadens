@@ -566,7 +566,7 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
 .sec-title {
   font-family: var(--font-head); font-weight: 600; text-align: center; color: var(--dark);
   font-size: clamp(28px, 4.2vw, 52px); line-height: 1.15; margin-top: 10px;
-  hyphens: auto; overflow-wrap: break-word;
+  overflow-wrap: break-word; /* Sicherheitsnetz für lange Wörter auf schmalen Geräten */
 }
 .sec-intro { text-align: center; margin: 18px auto 0; max-width: 680px; }
 
@@ -611,7 +611,6 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
 /* Angstpatienten: Layout der Leistungen als dunkelblaues Band (Kontrast weiß auf #00456b: 10:1) */
 .angst .services-intro + .services-intro { margin-top: 14px; }
 .services.angst { --hl: #66cccc; margin: 0; padding: clamp(90px, 10vw, 150px) 0; background: #00456b; color: var(--white); }
-.angst .eyebrow, .angst .services-list .icon { color: var(--teal-ui); }
 .angst h2 { color: var(--white); }
 .angst .services-intro { color: rgba(255, 255, 255, .88); }
 .angst .services-img::before {
@@ -640,5 +639,5 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
   .bring { margin: 96px 0; }
   .check-list li { padding: 16px 18px; gap: 12px; }
   .pf-list { margin-top: 40px; }
-  .services.angst { margin: 0; padding: 80px 0; }
+  .services.angst { padding: 80px 0; }
 }

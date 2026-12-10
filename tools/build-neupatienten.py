@@ -50,7 +50,7 @@ def cut(pattern, flags=re.S):
     m = re.search(pattern, TPL, flags)
     if not m:
         raise SystemExit(f"Vorlage: Abschnitt nicht gefunden: {pattern[:60]}")
-    return m.group(0)
+    return m.group(1) if m.groups() else m.group(0)
 
 
 # ---------------------------------------------------------------------------
@@ -58,7 +58,8 @@ def cut(pattern, flags=re.S):
 # ---------------------------------------------------------------------------
 STEPS = [
     ("Termin vereinbaren",
-     f"Buchen Sie Ihren ersten Termin über unsere {BOOK_A}, rufen Sie uns an oder schreiben Sie uns eine E-Mail. "
+     f"Buchen Sie Ihren ersten Termin über unsere {BOOK_A}, rufen Sie uns unter {TEL_A} an oder schreiben Sie an "
+     f"<a href=\"mailto:{MAIL}\"><strong>{MAIL}</strong></a>. "
      "Wenn Sie Beschwerden haben oder sich mehr Zeit für ein Gespräch wünschen, sagen Sie uns das gerne gleich dazu."),
     ("Ankommen und Anamnese",
      "Am Empfang nehmen wir Ihre Daten auf. Mit einem kurzen Fragebogen erfassen wir Ihre allgemeine Gesundheit, "
@@ -72,7 +73,7 @@ STEPS = [
 ]
 
 BRING = [
-    ("Elektronische Gesundheitskarte (eGK)", "oder Ihre Versicherungsdaten als Privatpatient"),
+    ("Elektronische Gesundheitskarte (eGK)", "bei privater Versicherung Ihre Versicherungsdaten"),
     ("Medikamentenplan", "wenn Sie regelmäßig Medikamente einnehmen, am besten den aktuellen Plan Ihrer Hausarztpraxis"),
     ("Bonusheft", "damit wir Ihre Vorsorgeuntersuchungen weiter eintragen können"),
     ("Allergie-, Implantat- oder Herzpass", "falls vorhanden"),
@@ -156,8 +157,7 @@ contact_cards = re.sub(r'\s*</div>\s*</section>$', "", contact_cards)  # nur der
 footer = cut(r'<!-- ============ FOOTER.*?</footer>')
 footer = footer.replace(' aria-current="page"', "")
 
-praxis = json.loads(cut(r'<script type="application/ld\+json" id="praxis-ld">(.*?)</script>').split(">", 1)[1].rsplit("</script>", 1)[0])
-praxis["image"] = OG_IMG
+praxis = json.loads(cut(r'<script type="application/ld\+json" id="praxis-ld">(.*?)</script>'))
 praxis["areaServed"] = [{"@type": "City", "name": n} for n in
                         ["Jettingen-Scheppach", "Burgau", "Günzburg", "Ichenhausen", "Krumbach", "Zusmarshausen"]]
 
