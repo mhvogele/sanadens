@@ -84,20 +84,20 @@ ANGST_POINTS = [
     "Sie bestimmen das Tempo",
 ]
 
-# (Name, Kurzbeschreibung, URL auf der WordPress-Seite)
+# (Name, URL auf der WordPress-Seite) – Reihenfolge und Bezeichnungen wie auf den Orts-Seiten
 SERVICES = [
-    ("Professionelle Zahnreinigung", "Beläge und Verfärbungen gründlich entfernen, als regelmäßige Vorsorge.", "https://sanadens.de/l-zahnreinigung/"),
-    ("Zahnfüllungen", "Zahnfarbene Füllungen, die sich unauffällig in Ihr Gebiss einfügen.", "https://sanadens.de/zahnfuellungen/"),
-    ("Zahnersatz", "Kronen, Brücken und Prothesen, passend zu Ihrer Situation geplant.", "https://sanadens.de/zahnersatz/"),
-    ("Zahnersatz in einer Sitzung", "Krone oder Inlay per digitalem Scan, gefertigt und eingesetzt im selben Termin.", "https://sanadens.de/zahnersatz-eine-sitzung/"),
-    ("Implantate", "Feste Lösung für Zahnlücken, ohne die Nachbarzähne zu beschleifen.", "https://sanadens.de/implantante/"),
-    ("Parodontitis", "Zahnfleischentzündungen erkennen und gezielt behandeln.", "https://sanadens.de/paradontitis/"),
-    ("Wurzelkanalbehandlung", "Den eigenen Zahn erhalten, wenn der Zahnnerv entzündet ist.", "https://sanadens.de/wurzelkanal-behandlung/"),
-    ("Kinderzahnheilkunde", "Behutsame Vorsorge und Behandlung für die Kleinsten.", "https://sanadens.de/kinderzahnheilkunde/"),
-    ("Bleaching / Zahnaufhellung", "Hellere Zähne mit einem schonenden, zahnärztlich begleiteten Verfahren.", "https://sanadens.de/zahnaufhellung/"),
-    ("Kiefergelenk-Beschwerden", "Ursachen von Knirschen, Verspannungen und Kieferschmerzen abklären.", "https://sanadens.de/kiefergelenkbeschwerden/"),
-    ("Digitales Röntgen", "Präzise Diagnostik mit deutlich reduzierter Strahlung.", "https://sanadens.de/digitales-roentgen/"),
-    ("Angstpatienten", "Zahnmedizin mit Zeit, Erklärung und Rücksicht auf Ihr Tempo.", "https://sanadens.de/behandlung-von-angstpatienten/"),
+    ("Zahnreinigung", "https://sanadens.de/l-zahnreinigung/"),
+    ("Implantate", "https://sanadens.de/implantante/"),
+    ("Bleaching / Zahnaufhellung", "https://sanadens.de/zahnaufhellung/"),
+    ("Zahnfüllungen", "https://sanadens.de/zahnfuellungen/"),
+    ("Zahnersatz", "https://sanadens.de/zahnersatz/"),
+    ("Zahnersatz in EINER Sitzung", "https://sanadens.de/zahnersatz-eine-sitzung/"),
+    ("Kinderzahnheilkunde", "https://sanadens.de/kinderzahnheilkunde/"),
+    ("Parodontitis", "https://sanadens.de/paradontitis/"),
+    ("Wurzelkanalbehandlung", "https://sanadens.de/wurzelkanal-behandlung/"),
+    ("Angstpatienten", "https://sanadens.de/behandlung-von-angstpatienten/"),
+    ("Digitales Röntgen", "https://sanadens.de/digitales-roentgen/"),
+    ("Kiefergelenk-Beschwerden", "https://sanadens.de/kiefergelenkbeschwerden/"),
 ]
 
 # (Frage, Antwort-HTML). Die Antwort darf Links und <strong> enthalten; fürs JSON-LD werden Tags entfernt.
@@ -217,12 +217,7 @@ angst_html = "\n".join(
     f'            <li>{icon("sd-mark")}{p}</li>' for p in ANGST_POINTS)
 
 pf_html = "\n".join(
-    f'''          <li><a class="pf-card" href="{u}">
-            {icon("sd-mark", "pf-icon")}
-            <h3>{n}</h3>
-            <p>{d}</p>
-            <span class="pf-more">Mehr erfahren {ARROW}</span>
-          </a></li>''' for n, d, u in SERVICES)
+    f'          <li><a href="{u}">{icon("sd-mark")}{n}</a></li>' for n, u in SERVICES)
 
 faq_html = "\n".join(
     f'''        <details class="faq-item" name="faq"{" open" if i == 0 else ""}>
@@ -332,9 +327,10 @@ page = f'''<!DOCTYPE html>
         <p class="eyebrow">Leistungen</p>
         <h2 id="pf-title" class="sec-title">Unser Behandlungsspektrum</h2>
         <p class="sec-intro">Von der Vorsorge bis zum Zahnersatz: In unserer Praxis finden Sie moderne Zahnmedizin für die ganze Familie unter einem Dach.</p>
-        <ul class="pf-grid">
+        <ul class="services-list pf-list">
 {pf_html}
         </ul>
+        <p class="pf-cta"><a class="btn btn-hl" href="https://sanadens.de/#services">Alle Leistungen ansehen {ARROW}</a></p>
       </div>
     </section>
 

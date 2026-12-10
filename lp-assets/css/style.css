@@ -606,23 +606,12 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
 /* Angstpatienten: Layout der Leistungen, aber zwei Absätze und 2 × 2 Punkte */
 .angst .services-intro + .services-intro { margin-top: 14px; }
 
-/* Behandlungsspektrum als verlinkte Kacheln */
+/* Behandlungsspektrum: kompakte Liste wie auf den Orts-Seiten, Einträge verlinkt */
 .portfolio { --hl: #0074a7; background: var(--light); padding: clamp(80px, 9vw, 130px) 0; }
-.pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 48px; }
-.pf-grid > li { display: flex; }
-.pf-card {
-  display: flex; flex-direction: column; width: 100%; padding: 28px 26px 24px; border-radius: 12px; background: var(--white);
-  box-shadow: 0 10px 40px rgba(30, 50, 70, .07), 0 1px 3px rgba(30, 50, 70, .06);
-  transition: transform .2s, box-shadow .2s;
-}
-.pf-card:hover { transform: translateY(-3px); box-shadow: 0 16px 44px rgba(30, 50, 70, .13), 0 1px 3px rgba(30, 50, 70, .06); }
-.pf-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
-.pf-icon { width: 30px; height: 30px; color: var(--hl); }
-.pf-card h3 { font-family: var(--font-head); font-weight: 600; font-size: 19px; line-height: 1.3; color: var(--dark); margin-top: 16px; }
-.pf-card p { margin-top: 8px; font-size: 16px; line-height: 1.55; flex: 1; }
-.pf-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-weight: 500; font-size: 15px; color: var(--hl); }
-.pf-more .icon { width: 16px; height: 16px; transition: transform .2s; }
-.pf-card:hover .pf-more .icon { transform: translateX(4px); }
+.pf-list { max-width: 900px; margin: 48px auto 0; column-gap: 80px; }
+.pf-list a { display: inline-flex; align-items: center; gap: 14px; transition: color .2s; }
+.pf-list a:hover { color: var(--hl); }
+.pf-cta { text-align: center; margin-top: 48px; }
 
 .contact-cta { margin-top: 32px; }
 
@@ -636,5 +625,5 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
   .steps-list { grid-template-columns: 1fr; gap: 36px; margin-top: 40px; }
   .bring { margin: 96px 0; }
   .check-list li { padding: 16px 18px; gap: 12px; }
-  .pf-grid { margin-top: 36px; }
+  .pf-list { margin-top: 36px; }
 }
