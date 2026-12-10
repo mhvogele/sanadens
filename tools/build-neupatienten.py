@@ -330,7 +330,7 @@ page = f'''<!DOCTYPE html>
           <ul class="services-list">
 {angst_html}
           </ul>
-          <a class="btn btn-hl" href="https://sanadens.de/behandlung-von-angstpatienten/">Mehr zur Behandlung von Angstpatienten {ARROW}</a>
+          <a class="btn btn-teal" href="https://sanadens.de/behandlung-von-angstpatienten/">Mehr zur Behandlung von Angstpatienten {ARROW}</a>
         </div>
         <figure class="services-img">
           <img src="img/{ANGST}-720.webp" srcset="{angst_srcset}" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1024px) 520px, 34vw" width="720" height="900" loading="lazy" decoding="async" alt="Mitarbeiterin der Zahnarztpraxis SanaDens im ruhigen Gespräch mit einer Patientin im Behandlungsstuhl" title="Zeit für Ihre Fragen – das Team von SanaDens">

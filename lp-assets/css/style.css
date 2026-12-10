@@ -608,8 +608,17 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
 .check-list .icon { width: 26px; height: 26px; margin-top: 0; color: var(--hl); } /* SanaDens-Bildmarke als Aufzählungszeichen */
 .check-list strong { display: block; font-family: var(--font-head); font-weight: 600; font-size: 18px; color: var(--dark); }
 
-/* Angstpatienten: Layout der Leistungen, aber zwei Absätze und 2 × 2 Punkte */
+/* Angstpatienten: Layout der Leistungen als dunkelblaues Band (Kontrast weiß auf #00456b: 10:1) */
 .angst .services-intro + .services-intro { margin-top: 14px; }
+.services.angst { --hl: #66cccc; margin: 0; padding: clamp(90px, 10vw, 150px) 0; background: #00456b; color: var(--white); }
+.angst .eyebrow, .angst .services-list .icon { color: var(--teal-ui); }
+.angst h2 { color: var(--white); }
+.angst .services-intro { color: rgba(255, 255, 255, .88); }
+.angst .services-img::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='45'%3E%3Crect width='7' height='7' fill='%2366cccc'/%3E%3C/svg%3E");
+  opacity: .55;
+}
+.angst .services-img img { box-shadow: 0 24px 60px rgba(0, 0, 0, .35); }
 
 /* Behandlungsspektrum: kompakte Liste wie auf den Orts-Seiten, Einträge verlinkt */
 .portfolio { --hl: #0074a7; background: var(--light); padding: clamp(80px, 9vw, 130px) 0; }
@@ -631,4 +640,5 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
   .bring { margin: 96px 0; }
   .check-list li { padding: 16px 18px; gap: 12px; }
   .pf-list { margin-top: 40px; }
+  .services.angst { margin: 0; padding: 80px 0; }
 }
