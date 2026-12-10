@@ -151,6 +151,9 @@ FAQ = [
 # ---------------------------------------------------------------------------
 favicon = cut(r'<link rel="icon"[^>]*>')
 chrome = cut(r'<a class="skip-link".*?<main id="inhalt">')
+# Topbar-Button "Neupatient?" zeigt auf den Orts-Seiten hierher; auf dieser Seite selbst direkt zur Online-Buchung
+chrome = chrome.replace('<a class="tb-new" href="https://sanadens.de/neupatienten/">',
+                        f'<a class="tb-new" href="{BOOK}" target="_blank" rel="noopener">')
 reviews = cut(r'<section class="reviews".*?</section>')
 contact_cards = cut(r'<div class="contact-cards">.*?</div>\s*</div>\s*</section>')
 contact_cards = re.sub(r'\s*</div>\s*</section>$', "", contact_cards)  # nur der Kartenblock
