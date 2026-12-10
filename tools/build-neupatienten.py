@@ -100,6 +100,19 @@ SERVICES = [
     ("Kiefergelenk-Beschwerden", "https://sanadens.de/kiefergelenkbeschwerden/"),
 ]
 
+# Bildreihe im Behandlungsspektrum: (Datei-Stamm, Leistung, URL, Alt-Text, Bildunterschrift)
+PF_IMAGES = [
+    ("parodontitis-beratung-zahnarzt-jettingen-scheppach-sanadens", "Parodontitis", "https://sanadens.de/paradontitis/",
+     "Mitarbeiterin der Zahnarztpraxis SanaDens erklärt einem Patienten im Behandlungsstuhl anhand einer Bildtafel die Parodontitis",
+     "Verständliche Beratung zur Parodontitis-Behandlung"),
+    ("zahnersatz-zahnfarbe-bestimmen-zahnarzt-jettingen-scheppach-sanadens", "Zahnersatz", "https://sanadens.de/zahnersatz/",
+     "Zahnfarbbestimmung mit einem Farbring für passgenauen Zahnersatz in der Zahnarztpraxis SanaDens",
+     "Zahnersatz in der passenden Zahnfarbe"),
+    ("kinderzahnarzt-jettingen-scheppach-sanadens-zahnputztraining", "Kinderzahnheilkunde", "https://sanadens.de/kinderzahnheilkunde/",
+     "Zahnarzt bei SanaDens zeigt einem Jungen im Behandlungsstuhl an einem Gebissmodell das richtige Zähneputzen",
+     "Zahnputztraining in der Kinderzahnheilkunde"),
+]
+
 # (Frage, Antwort-HTML). Die Antwort darf Links und <strong> enthalten; fürs JSON-LD werden Tags entfernt.
 FAQ = [
     ("Nehmen Sie aktuell neue Patientinnen und Patienten auf?",
@@ -160,6 +173,9 @@ praxis["areaServed"] = [{"@type": "City", "name": n} for n in
                         ["Jettingen-Scheppach", "Burgau", "Günzburg", "Ichenhausen", "Krumbach", "Zusmarshausen"]]
 
 
+praxis["availableService"] = [{"@type": "MedicalProcedure", "name": n, "url": u} for n, u in SERVICES]
+
+
 def strip_tags(s):
     s = re.sub(r"<br\s*/?>", " ", s)
     return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
@@ -180,6 +196,12 @@ page_ld = {
     "description": META,
     "inLanguage": "de-DE",
     "about": {"@id": "https://sanadens.de/#praxis"},
+    "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMG, "width": 1200, "height": 630, "caption": OG_ALT},
+    "image": [
+        {"@type": "ImageObject", "url": f"{URL}img/{f}-1200.webp", "width": 1200, "height": 900,
+         "caption": cap, "description": alt, "contentLocation": {"@id": "https://sanadens.de/#praxis"}}
+        for f, _, _, alt, cap in PF_IMAGES
+    ],
     "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -218,6 +240,12 @@ angst_html = "\n".join(
 
 pf_html = "\n".join(
     f'          <li><a href="{u}">{icon("sd-mark")}{n}</a></li>' for n, u in SERVICES)
+
+pf_figs = "\n".join(
+    f'''          <li><a class="pf-fig" href="{u}">
+            <img src="img/{f}-800.webp" srcset="img/{f}-480.webp 480w, img/{f}-800.webp 800w, img/{f}-1200.webp 1200w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1320px) 31vw, 410px" width="1200" height="900" loading="lazy" decoding="async" alt="{alt}" title="{name} – SanaDens Praxis für Zahnmedizin, Jettingen-Scheppach">
+            <span class="pf-cap"><span class="pf-cap-name">{name}</span><span class="pf-cap-text">{cap}</span></span>
+          </a></li>''' for f, name, u, alt, cap in PF_IMAGES)
 
 faq_html = "\n".join(
     f'''        <details class="faq-item" name="faq"{" open" if i == 0 else ""}>
@@ -327,6 +355,9 @@ page = f'''<!DOCTYPE html>
         <p class="eyebrow">Leistungen</p>
         <h2 id="pf-title" class="sec-title">Unser Behandlungsspektrum</h2>
         <p class="sec-intro">Von der Vorsorge bis zum Zahnersatz: In unserer Praxis finden Sie moderne Zahnmedizin für die ganze Familie unter einem Dach.</p>
+        <ul class="pf-figs">
+{pf_figs}
+        </ul>
         <ul class="services-list pf-list">
 {pf_html}
         </ul>
