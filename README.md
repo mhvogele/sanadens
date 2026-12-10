@@ -1,6 +1,6 @@
 # Sanadens – Lokale Landingpages
 
-Fünf Landingpages, eine pro Ort. Gemeinsame Technik, eigenständige Inhalte.
+Fünf Landingpages, eine pro Ort, plus die Neupatienten-Seite. Gemeinsame Technik, eigenständige Inhalte.
 
 | Ort | Ordner |
 |---|---|
@@ -9,6 +9,7 @@ Fünf Landingpages, eine pro Ort. Gemeinsame Technik, eigenständige Inhalte.
 | Ichenhausen | `zahnarzt-ichenhausen/` |
 | Günzburg | `zahnarzt-guenzburg/` |
 | Zusmarshausen | `zahnarzt-zusmarshausen/` |
+| Neupatienten | `neupatienten/` (erzeugt mit `tools/build-neupatienten.py`) |
 
 ## Struktur
 
