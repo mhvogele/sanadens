@@ -59,8 +59,9 @@
     if (d.open) faqItems.forEach(o => { if (o !== d && o.open) o.open = false; });
   }));
 
-  /* Google-Bewertungen: Daten vom eigenen Server laden und als Karten ausgeben.
-     Ohne JavaScript oder ohne Daten bleibt nur der Link „Alle Bewertungen auf Google“ sichtbar. */
+  /* Google-Bewertungen: live über den eigenen Server laden und als Karten ausgeben.
+     Jeder Abruf zählt auf das Tageslimit bei Google, deshalb erst laden, wenn der Abschnitt fast sichtbar ist.
+     Ohne JavaScript oder ohne Daten (z. B. Tageslimit erreicht) bleiben Überschrift und Link zu Google sichtbar. */
   const rv = document.querySelector('.reviews[data-reviews-src]');
   if (rv) {
     const SPRITE = asset('../img/sprite.svg');
@@ -74,11 +75,13 @@
     const LIVE = /(^|\.)sanadens\.de$/.test(location.hostname);
     const SAMPLE = asset('../../lp-api/sample-reviews.json');
     const getJson = u => fetch(u, { headers: { Accept: 'application/json' } }).then(r => (r.ok ? r.json() : Promise.reject(r.status)));
-    getJson(rv.dataset.reviewsSrc)
-      .catch(() => (LIVE ? Promise.reject() : getJson(SAMPLE)))
+    const load = () => getJson(rv.dataset.reviewsSrc)
+      // Vorschau ohne PHP: Musterdaten. 503 = Google liefert gerade nichts, dann bleibt nur der Link
+      .catch(err => (LIVE || err === 503 ? Promise.reject(err) : getJson(SAMPLE)))
       .then(d => {
         if (!d || !Array.isArray(d.reviews)) return;
         if (d.sample && LIVE) { rv.hidden = true; return; }
+        rv.querySelector('.reviews-source').hidden = !d.reviews.length;
         if (d.rating) {
           const sc = rv.querySelector('.reviews-score');
           sc.querySelector('.score-num').textContent = fmt.format(d.rating);
@@ -100,7 +103,16 @@
           </li>`;
         }).join('');
       })
-      .catch(() => { if (LIVE) rv.hidden = true; });
+      // Skript gar nicht vorhanden (404): Abschnitt auf der Live-Domain ausblenden
+      .catch(err => { if (LIVE && err === 404) rv.hidden = true; });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        if (!entries.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        load();
+      }, { rootMargin: '300px 0px' });
+      io.observe(rv);
+    } else load();
   }
 
   /* Beim Wechsel auf Desktop-Breite mobiles Menü zurücksetzen */

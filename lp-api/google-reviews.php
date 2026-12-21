@@ -2,8 +2,11 @@
 /**
  * SanaDens – Google-Bewertungen über die Places API (New)
  *
- * Holt Gesamtnote, Anzahl und bis zu 5 Bewertungen (Google liefert sie nach Relevanz),
- * speichert das Ergebnis 24 h zwischen und gibt es als JSON aus.
+ * Holt Gesamtnote, Anzahl und bis zu 5 Bewertungen (Google liefert sie nach Relevanz)
+ * bei jeder Anfrage live und gibt sie als JSON aus.
+ * Bewusst KEIN Zwischenspeicher: Die EWR-Bedingungen der Places API erlauben das Speichern nur
+ * für Koordinaten, nicht für Bewertungen. Die Kosten begrenzt das Tageslimit in der
+ * Google Cloud Console, main.js fragt außerdem erst beim Scrollen zum Abschnitt an.
  * Die Landingpages und WordPress laden nur diese Datei vom eigenen Server:
  * kein Google-Skript im Browser, keine IP-Weitergabe an Google beim Seitenbesuch.
  *
@@ -13,6 +16,7 @@ declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');
+header('Cache-Control: no-store');
 
 // Noch nicht eingerichtet (config.php fehlt oder enthält Platzhalter) → Musterdaten statt Fehler.
 // Die Musterdaten sind mit "sample": true markiert; main.js zeigt sie nur außerhalb der Live-Domain
@@ -21,26 +25,11 @@ $cfgFile = __DIR__ . '/config.php';
 $cfg     = is_file($cfgFile) ? require $cfgFile : [];
 if (empty($cfg['api_key']) || empty($cfg['place_id'])
     || str_starts_with((string)$cfg['api_key'], 'HIER_') || str_starts_with((string)$cfg['place_id'], 'HIER_')) {
-    header('Cache-Control: no-store');
     echo (string)file_get_contents(__DIR__ . '/sample-reviews.json');
     exit;
 }
 
-$cacheFile = __DIR__ . '/cache/google-reviews.json';
-$ttl       = (int)($cfg['cache_ttl'] ?? 86400);
-
-function send(string $json, int $maxAge = 3600): void {
-    header('Cache-Control: public, max-age=' . $maxAge);
-    echo $json;
-    exit;
-}
-
-// 1) Frischer Cache vorhanden → direkt ausliefern
-if (is_file($cacheFile) && time() - filemtime($cacheFile) < $ttl) {
-    send((string)file_get_contents($cacheFile));
-}
-
-// 2) Place Details (New) abrufen – nur die benötigten Felder (Field Mask hält die Kosten niedrig)
+// 1) Place Details (New) abrufen – nur die benötigten Felder (Field Mask hält die Kosten niedrig)
 $url = 'https://places.googleapis.com/v1/places/' . rawurlencode($cfg['place_id'])
      . '?languageCode=de&regionCode=DE';
 $headers = [
@@ -67,16 +56,16 @@ if (function_exists('curl_init')) {
 
 $data = $raw ? json_decode((string)$raw, true) : null;
 
-// 3) Fehler → letzten Stand aus dem Cache nehmen, sonst leere Antwort
+// 2) Google nicht erreichbar, Tageslimit erreicht oder Key ungültig → 503.
+//    main.js zeigt dann nur Überschrift und Link zu Google. Der Grund steht im Fehlerprotokoll des Servers.
 if (!is_array($data) || isset($data['error'])) {
-    if (is_file($cacheFile)) {
-        send((string)file_get_contents($cacheFile), 600);
-    }
+    error_log('SanaDens google-reviews: ' . ($data['error']['status'] ?? 'keine Antwort von Google'));
     http_response_code(503);
-    send('{"error":"unavailable"}', 60);
+    echo '{"error":"unavailable"}';
+    exit;
 }
 
-// 4) Auf das Nötige reduzieren. Texte werden nicht verändert (Vorgabe von Google).
+// 3) Auf das Nötige reduzieren. Texte werden nicht verändert (Vorgabe von Google).
 $reviews = array_map(static fn(array $r): array => [
     'author'    => $r['authorAttribution']['displayName'] ?? '',
     'authorUri' => $r['authorAttribution']['uri'] ?? '',
@@ -89,17 +78,9 @@ $reviews = array_map(static fn(array $r): array => [
 // Neueste zuerst anzeigen (Google wählt die 5 nach Relevanz aus)
 usort($reviews, static fn(array $a, array $b): int => strcmp($b['time'], $a['time']));
 
-$out = json_encode([
+echo json_encode([
     'rating'  => $data['rating'] ?? null,
     'count'   => $data['userRatingCount'] ?? 0,
     'mapsUri' => $data['googleMapsUri'] ?? '',
     'reviews' => array_slice($reviews, 0, 5),
-    'fetched' => gmdate('c'),
 ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-
-if (!is_dir(dirname($cacheFile))) {
-    @mkdir(dirname($cacheFile), 0755, true);
-}
-@file_put_contents($cacheFile, (string)$out, LOCK_EX);
-
-send((string)$out);
