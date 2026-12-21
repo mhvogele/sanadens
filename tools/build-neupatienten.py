@@ -252,7 +252,7 @@ page = f'''<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Vor dem Livegang entfernen -->
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow">
   <!-- Erzeugt mit tools/build-neupatienten.py – Änderungen bitte dort vornehmen -->
   <title>{TITLE}</title>
   <meta name="description" content="{META}">
