@@ -103,6 +103,32 @@
       .catch(() => { if (LIVE) rv.hidden = true; });
   }
 
+  /* Fest eingetragene Bewertungen: „Weiterlesen“ nur dort, wo der Text wirklich eingeklappt ist */
+  const longTexts = [...document.querySelectorAll('.reviews:not([data-reviews-src]) .review-text')].map(text => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'review-more';
+    const name = text.closest('.review').querySelector('.review-author').textContent;
+    const set = open => {
+      text.classList.toggle('is-open', open);
+      btn.textContent = open ? 'Weniger anzeigen' : 'Weiterlesen';
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', `${btn.textContent}: Bewertung von ${name}`);
+    };
+    set(false);
+    btn.addEventListener('click', () => set(!text.classList.contains('is-open')));
+    text.after(btn);
+    return { text, btn };
+  });
+  const checkTexts = () => longTexts.forEach(({ text, btn }) => {
+    if (!text.classList.contains('is-open')) btn.hidden = text.scrollHeight <= text.clientHeight + 1;
+  });
+  if (longTexts.length) {
+    checkTexts();
+    addEventListener('resize', checkTexts);
+    if (document.fonts) document.fonts.ready.then(checkTexts);
+  }
+
   /* Beim Wechsel auf Desktop-Breite mobiles Menü zurücksetzen */
   matchMedia('(min-width: 1025px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 })();

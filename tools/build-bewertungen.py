@@ -62,7 +62,7 @@ score = "" if note is None else f"""
             <span class="score-count">von 5 Sternen aus {anzahl} Bewertungen auf Google (Stand {esc(stand)})</span>
           </p>"""
 liste = "" if not items else f"""
-        <ul class="reviews-list{' is-5' if len(items) == 5 else ''}">{"".join(card(i) for i in items)}
+        <ul class="reviews-list{f' is-{len(items)}' if len(items) in (5, 6) else ''}">{"".join(card(i) for i in items)}
         </ul>"""
 quelle = "" if not items else f"""
           <p class="reviews-source">Quelle: Google. Von uns ausgewählte Bewertungen, Stand {esc(stand)}.</p>"""
