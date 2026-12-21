@@ -600,6 +600,10 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
 .bring-fig figcaption { margin-top: 12px; font-size: 15px; color: #5f6b73; }
 /* Hero Neupatienten: Personen stehen rechts im Bild, Text links über der Abdunklung */
 .hero-img-np { object-position: 80% 30%; }
+/* Langes Wort „Behandlungsspektrum“ passt sonst auf schmalen Handys nicht in eine Zeile */
+@media (max-width: 420px) { .portfolio .sec-title { font-size: min(7.2vw, 28px); } }
+/* Neupatienten-Seite: „Neupatienten willkommen“ größer und in Weiß */
+.hero-img-np ~ .hero-inner .hero-badge { font-weight: 300; font-size: clamp(22px, 2.2vw, 30px); color: var(--white); }
 .check-list { display: flex; flex-direction: column; gap: 14px; }
 .check-list li {
   display: flex; align-items: flex-start; gap: 16px; padding: 20px 24px; border-radius: 10px;

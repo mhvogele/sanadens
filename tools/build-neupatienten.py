@@ -89,7 +89,7 @@ ANGST_POINTS = [
 
 # (Name, URL auf der WordPress-Seite) – Reihenfolge und Bezeichnungen wie auf den Orts-Seiten
 SERVICES = [
-    ("Zahnreinigung", "https://sanadens.de/l-zahnreinigung/"),
+    ("Professionelle Zahnreinigung", "https://sanadens.de/l-zahnreinigung/"),
     ("Implantate", "https://sanadens.de/implantante/"),
     ("Bleaching / Zahnaufhellung", "https://sanadens.de/zahnaufhellung/"),
     ("Zahnfüllungen", "https://sanadens.de/zahnfuellungen/"),
