@@ -497,6 +497,7 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
 .reviews-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 32px; }
 /* Bei genau 5 Bewertungen: 3 oben, 2 unten statt 4 + 1 */
 @media (min-width: 1025px) {
+  .reviews-list.is-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .reviews-list.is-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .reviews-list.is-5 .review { grid-column: span 2; }
   .reviews-list.is-5 .review:nth-child(n+4) { grid-column: span 3; }
@@ -516,6 +517,11 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
 .review-date { font-size: 14px; color: #5f6b73; }
 .review .stars svg { width: 16px; height: 16px; }
 .review-text { font-size: 15px; line-height: 1.6; white-space: pre-line; }
+/* Lange Bewertungen eingeklappt, vollständig über „Weiterlesen“ (ohne JavaScript immer ganz sichtbar) */
+.js .review-text:not(.is-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; line-clamp: 7; overflow: hidden; }
+.review-more { align-self: flex-start; margin-top: auto; padding: 6px 0; border: 0; background: none; color: var(--hl); font: inherit; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.review-more[hidden] { display: none; }
+.reviews-list:has(.is-open) { align-items: start; } /* Nachbarkarten beim Aufklappen nicht mitstrecken */
 .reviews-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px 40px; flex-wrap: wrap; margin-top: 28px; }
 .reviews-source { font-size: 14px; color: var(--white); max-width: 560px; }
 
