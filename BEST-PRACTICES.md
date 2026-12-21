@@ -51,6 +51,7 @@ Größtes Risiko bei abgeleiteten Seiten sind Doorway Pages, also Seiten, die si
 - Referenzen oder Projekte aus dem Ort (wenn vorhanden)
 - Mindestens zwei FAQ-Fragen mit lokalem Bezug
 - Eigenes Hero-Bild bzw. `og:image`, wenn möglich
+- Kontrolle: `python3 tools/pruefe-aehnlichkeit.py` (höchstens 35 % gleiche Textfolgen zwischen zwei Ortsseiten)
 
 Gemeinsam sein dürfen: Layout, Design, Leistungsbeschreibungen in Grundzügen, USP-Block, Kontaktdaten.
 
