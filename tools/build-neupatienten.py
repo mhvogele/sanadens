@@ -39,9 +39,9 @@ ARROW = icon("i-arrow")
 TITLE = "Neupatienten – Zahnarzt Jettingen-Scheppach | SanaDens"
 META = ("Neupatienten willkommen: So läuft Ihr erster Termin bei SanaDens in Jettingen-Scheppach ab, "
         "was Sie mitbringen und wie Sie einfach online buchen.")
-HERO = "neupatienten-beratung-zahnarzt-jettingen-scheppach-sanadens"
+HERO = "neupatienten-empfang-zahnarzt-jettingen-scheppach-sanadens"
 OG_IMG = f"{URL}img/{HERO}-og.jpg"
-OG_ALT = "Mitarbeiterin der Zahnarztpraxis SanaDens in Jettingen-Scheppach erklärt einem Patienten im Behandlungsstuhl anhand einer Bildtafel den Befund"
+OG_ALT = "Heller Empfangsbereich der Zahnarztpraxis SanaDens in Jettingen-Scheppach mit geschwungenem Tresen, Ringleuchte und Praxislogo"
 FAMILY = "familien-kinderzahnarzt-jettingen-scheppach-sanadens"
 FAMILY_ALT = "Zahnarzt bei SanaDens zeigt einem Jungen im Behandlungsstuhl an einem Gebissmodell das richtige Zähneputzen"
 
@@ -89,7 +89,7 @@ ANGST_POINTS = [
 
 # (Name, URL auf der WordPress-Seite) – Reihenfolge und Bezeichnungen wie auf den Orts-Seiten
 SERVICES = [
-    ("Zahnreinigung", "https://sanadens.de/l-zahnreinigung/"),
+    ("Professionelle Zahnreinigung", "https://sanadens.de/l-zahnreinigung/"),
     ("Implantate", "https://sanadens.de/implantante/"),
     ("Bleaching / Zahnaufhellung", "https://sanadens.de/zahnaufhellung/"),
     ("Zahnfüllungen", "https://sanadens.de/zahnfuellungen/"),
@@ -192,8 +192,8 @@ page_ld = {
     "about": {"@id": "https://sanadens.de/#praxis"},
     "primaryImageOfPage": {"@type": "ImageObject", "url": OG_IMG, "width": 1200, "height": 630, "caption": OG_ALT},
     "image": [
-        {"@type": "ImageObject", "url": f"{URL}img/{HERO}-1200.webp", "width": 1200, "height": 900,
-         "caption": "Beratung beim ersten Termin", "description": OG_ALT, "contentLocation": {"@id": "https://sanadens.de/#praxis"}},
+        {"@type": "ImageObject", "url": f"{URL}img/{HERO}-1400.webp", "width": 1400, "height": 934,
+         "caption": "Empfang der Praxis SanaDens", "description": OG_ALT, "contentLocation": {"@id": "https://sanadens.de/#praxis"}},
         {"@type": "ImageObject", "url": f"{URL}img/{FAMILY}-800.webp", "width": 800, "height": 600,
          "caption": "Zahnputztraining für Kinder", "description": FAMILY_ALT, "contentLocation": {"@id": "https://sanadens.de/#praxis"}},
     ],
@@ -242,7 +242,7 @@ faq_html = "\n".join(
           <div class="faq-answer"><p>{a}</p></div>
         </details>''' for i, (q, a) in enumerate(FAQ))
 
-hero_srcset = ", ".join(f"img/{HERO}-{w}.webp {w}w" for w in (800, 1200))
+hero_srcset = ", ".join(f"img/{HERO}-{w}.webp {w}w" for w in (800, 1400, 1920))
 ANGST = "angstpatienten-zahnarztpraxis-sanadens"
 angst_srcset = ", ".join(f"img/{ANGST}-{w}.webp {w}w" for w in (400, 560, 720))
 
@@ -281,7 +281,7 @@ page = f'''<!DOCTYPE html>
 <body class="page-np">
   {chrome}
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-img hero-img-np" src="img/{HERO}-1200.webp" srcset="{hero_srcset}" sizes="100vw" width="1200" height="900" fetchpriority="high" alt="{OG_ALT}" title="Beratung beim ersten Termin – SanaDens Praxis für Zahnmedizin, Jettingen-Scheppach">
+      <img class="hero-img hero-img-np" src="img/{HERO}-1400.webp" srcset="{hero_srcset}" sizes="100vw" width="1400" height="934" fetchpriority="high" alt="{OG_ALT}" title="Empfang – SanaDens Praxis für Zahnmedizin, Jettingen-Scheppach">
       <div class="wrap hero-inner">
         <div class="hero-content">
           <p class="hero-badge">Neupatienten willkommen</p>
