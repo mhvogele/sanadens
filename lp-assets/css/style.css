@@ -599,7 +599,9 @@ a.c-card:focus-visible { outline: 3px solid var(--hl); outline-offset: 4px; }
 .bring-fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
 .bring-fig figcaption { margin-top: 12px; font-size: 15px; color: #5f6b73; }
 /* Hero Neupatienten: Personen stehen rechts im Bild, Text links über der Abdunklung */
-.hero-img-np { object-position: 80% 30%; }
+.hero-img-np { object-position: 70% 55%; }
+/* Laptop-Breiten: Ausschnitt tiefer, damit das Logo an der Wand nicht hinter der Unterzeile liegt */
+@media (min-width: 1025px) and (max-width: 1700px) { .hero-img-np { object-position: 70% 85%; } }
 /* Langes Wort „Behandlungsspektrum“ passt sonst auf schmalen Handys nicht in eine Zeile */
 @media (max-width: 420px) { .portfolio .sec-title { font-size: min(7.2vw, 28px); } }
 /* Neupatienten-Seite: „Neupatienten willkommen“ größer und in Weiß */
